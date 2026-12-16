@@ -1,5 +1,15 @@
 /** @type {import('next').NextConfig} */
 
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+// From December 2026 each release is its own folder inside the repository
+// (Versions/agentic-web-YYYY-MM), and the repository root holds an older
+// package with its own package-lock.json. Without this, Next.js picks the
+// repository root as the workspace root (warning: "multiple lockfiles"),
+// so bundling and serverless file tracing would start outside this app.
+const APP_ROOT = path.dirname(fileURLToPath(import.meta.url));
+
 // RFC 8288 Link header pointing agents to the RFC 9727 API catalog, the
 // OpenAPI description and the ARD manifest. www.novoterm.se sets the same
 // header on its own pages; responses proxied from here keep this deployment's
@@ -27,6 +37,8 @@ const LINK_HEADER_PATHS = [
 ];
 
 const nextConfig = {
+  turbopack: { root: APP_ROOT },
+  outputFileTracingRoot: APP_ROOT,
   async rewrites() {
     return [
       // Advertised endpoint is /mcp; the route lives at app/mcp/[transport]/route.ts

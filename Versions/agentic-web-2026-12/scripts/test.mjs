@@ -15,7 +15,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import ts from "typescript";
-import { htmlToText, publishSnapshot, resolveRedirectedLinks, validateContent } from "./refresh-content.mjs";
+import { htmlToText, publishSnapshot, resolveRedirectedLinks, splitHtmlLines, validateContent } from "./refresh-content.mjs";
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 let failures = 0;
@@ -73,6 +73,19 @@ rejects("all service FAQs removed", (c) => c.services.forEach((s) => (s.faqs = [
 rejects("all industry FAQs removed", (c) => c.industries.forEach((i) => (i.faqs = [])));
 rejects("CEO message emptied", (c) => (c.about.ceo.message = ""));
 rejects("history text emptied", (c) => (c.about.history.text = ""));
+rejects("all video highlights lost (e.g. a source without the page data)", (c) => c.videos.forEach((v) => (v.highlights = [])));
+
+// Video highlights: one line per <br>, <p> or <li> (Dec 2026) ---------------------
+console.log("\n# splitHtmlLines");
+{
+  const br = splitHtmlLines("<p>Första punkten<br />\nAndra &amp; tredje<br>Sista</p>\n");
+  check("<br>-separated list", JSON.stringify(br) === JSON.stringify(["Första punkten", "Andra & tredje", "Sista"]), JSON.stringify(br));
+  const p = splitHtmlLines("<p>Ett</p>\n<p>Två</p>\n");
+  check("<p>-separated list", JSON.stringify(p) === JSON.stringify(["Ett", "Två"]), JSON.stringify(p));
+  const li = splitHtmlLines("<ul><li>A</li><li>B</li></ul>");
+  check("<li> list", JSON.stringify(li) === JSON.stringify(["A", "B"]), JSON.stringify(li));
+  check("empty or missing field → []", splitHtmlLines("").length === 0 && splitHtmlLines(undefined).length === 0);
+}
 rejects("a video loses its description", (c) => (c.videos[0].description = ""));
 rejects("a video loses its duration", (c) => (c.videos[3].duration = ""));
 rejects("a video loses its upload date", (c) => (c.videos[5].uploadDate = ""));

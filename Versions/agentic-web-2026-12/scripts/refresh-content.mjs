@@ -129,7 +129,9 @@ function splitHtmlLines(html) {
   if (!html) return [];
   return html
     .split(/<br\s*\/?>|<\/p>|<\/li>/i)
-    .map((part) => htmlToText(part))
+    // Drop list wrappers first: htmlToText renders <li> as "- …", which would
+    // be doubled when the line is shown as a list item again.
+    .map((part) => htmlToText(part.replace(/<\/?(ul|ol|li)\b[^>]*>/gi, "")))
     .filter(Boolean);
 }
 
@@ -860,6 +862,9 @@ function contentMetrics(c) {
     clientTestimonials: c.testimonials.clients.length,
     translatorTestimonials: c.testimonials.translators.length,
     homeSections: c.about.homeSections.length,
+    // Dec 2026: a refresh that loses the video pages' highlights (e.g. a
+    // fallback source without the page data) is refused, not published.
+    videoHighlights: sum(c.videos, "highlights"),
   };
 }
 
@@ -1005,4 +1010,4 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   });
 }
 
-export { htmlToText, decodeEntities, validateContent, publishSnapshot, resolveRedirectedLinks };
+export { htmlToText, decodeEntities, validateContent, publishSnapshot, resolveRedirectedLinks, splitHtmlLines };

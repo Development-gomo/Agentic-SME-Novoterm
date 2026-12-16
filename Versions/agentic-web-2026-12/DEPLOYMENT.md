@@ -6,7 +6,7 @@ This package is a standalone Next.js app (Next.js 16, Node.js ≥ 20.9) deployed
 
 ```
 npm ci
-npm test                 # 47 offline checks, no network calls to Novoterm, never sends a contact inquiry
+npm test                 # 52 offline checks, no network calls to Novoterm, never sends a contact inquiry
 npm run build
 npm start                # local: next start -p 3131
 ```
