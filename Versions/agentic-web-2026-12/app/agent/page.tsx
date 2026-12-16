@@ -253,13 +253,13 @@ export default function AgentPage() {
         {about.philosophy && (
           <article>
             <h3>{about.philosophy.heading}</h3>
-            <p>{about.philosophy.text}</p>
+            <Paragraphs text={about.philosophy.text} />
           </article>
         )}
         {about.history && (
           <article>
             <h3>{about.history.heading}</h3>
-            <p>{about.history.text}</p>
+            <Paragraphs text={about.history.text} />
           </article>
         )}
       </section>
@@ -363,6 +363,19 @@ export default function AgentPage() {
           <article key={v.slug}>
             <h3><a href={v.url}>{v.title}</a></h3>
             {v.description && <p>{v.description}</p>}
+            {v.highlights.length > 0 && (
+              <ul>
+                {v.highlights.map((h) => (
+                  <li key={h}>{h}</li>
+                ))}
+              </ul>
+            )}
+            {v.callToAction && (
+              <p>
+                <strong>{v.callToAction.title}</strong>
+                {v.callToAction.text && <> {v.callToAction.text}</>}
+              </p>
+            )}
             {v.relatedPage && (
               <p style={{ color: "var(--text-dim)" }}>Related page: <a href={v.relatedPage}>{v.relatedPage}</a></p>
             )}

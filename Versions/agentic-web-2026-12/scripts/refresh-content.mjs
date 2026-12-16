@@ -69,15 +69,26 @@ async function fetchVideos() {
   for (const v of raw) {
     const url = `${BASE}/videor/${v.slug}`;
     let ld = null;
+    let pageVideo = null;
     let res;
     // The site occasionally regenerates a video page without the YouTube
     // duration (seen Nov 2026: 7 of 18 pages for a while), so a page whose
     // VideoObject is incomplete is fetched again before giving up.
     for (let attempt = 1; attempt <= 3; attempt++) {
       ld = null;
+      pageVideo = null;
       res = await fetch(url);
       if (res.ok) {
         const html = await res.text();
+        // The page's own video record (__NEXT_DATA__) also holds the
+        // "Höjdpunkter" list and the call-to-action block shown under the
+        // description — visible page text that the VideoObject lacks.
+        const nd = html.match(/<script id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/);
+        try {
+          pageVideo = nd ? JSON.parse(nd[1])?.props?.pageProps?.video || null : null;
+        } catch {
+          pageVideo = null;
+        }
         for (const m of html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) {
           try {
             const data = JSON.parse(m[1]);
@@ -104,9 +115,22 @@ async function fetchVideos() {
       duration: ld?.duration || "",
       uploadDate: ld?.uploadDate || "",
       relatedPage: typeof first(action?.target) === "string" ? first(action.target) : "",
+      highlights: splitHtmlLines(pageVideo?.highlights_html),
+      callToAction: pageVideo?.cta_title
+        ? { title: htmlToText(pageVideo.cta_title), text: htmlToText(pageVideo.cta_description_html || pageVideo.cta_description || "") }
+        : null,
     });
   }
   return videos.sort((a, b) => a.title.localeCompare(b.title, "sv"));
+}
+
+/** One text line per <br>, <p> or <li> in a small HTML fragment (e.g. a video's highlights list). */
+function splitHtmlLines(html) {
+  if (!html) return [];
+  return html
+    .split(/<br\s*\/?>|<\/p>|<\/li>/i)
+    .map((part) => htmlToText(part))
+    .filter(Boolean);
 }
 
 /**
@@ -342,8 +366,14 @@ async function buildContent() {
         extraSections.push({
           heading: htmlToLine(sec.heading),
           text: htmlToText(sec.description),
+          // Each card's bullet list (service_highlights) is appended as in
+          // readSection() — it was dropped here before Dec 2026.
           items: (sec.service_slide || [])
-            .map((c) => ({ title: cleanTitle(c.heading || ""), content: htmlToText(c.description_text || "") }))
+            .map((c) => {
+              const highlights = (c.service_highlights || []).map((h) => cleanTitle(h.highlight_text || "")).filter(Boolean);
+              const text = htmlToText(c.description_text || "");
+              return { title: cleanTitle(c.heading || ""), content: [text, highlights.length ? `(${highlights.join(", ")})` : ""].filter(Boolean).join(" ") };
+            })
             .filter((i) => i.title || i.content),
         });
       }
@@ -600,12 +630,29 @@ async function buildContent() {
     if (sec.acf_fc_layout === "leadership_message") {
       ceo = { name: sec.name || "", role: sec.role || "", message: htmlToText(sec.message || "") };
     } else if (sec.acf_fc_layout === "philosophy_section") {
-      const text = [htmlToText(sec.left_description || ""), htmlToText(sec.right_description || "")]
+      // The four value cards (Vi lyssnar / förstår / förfinar / levererar)
+      // and the history figures are visible on /om-oss; included from Dec 2026.
+      const values = (sec.values || [])
+        .map((v) => [cleanTitle(v.title || ""), htmlToText(v.description || "")].filter(Boolean).join(": "))
+        .filter(Boolean);
+      const text = [htmlToText(sec.left_description || ""), htmlToText(sec.right_description || ""), values.join("\n\n")]
         .filter(Boolean)
         .join("\n\n");
       philosophy = { heading: cleanTitle(sec.heading || ""), text };
     } else if (sec.acf_fc_layout === "history_section") {
-      history = { heading: cleanTitle(sec.heading || ""), text: htmlToText(sec.description || "") };
+      // Figures, e.g. "30+ år av språktjänster med premiumkvalitet" (the site sets the caption in capitals).
+      const stats = (sec.stats || [])
+        .map((st) => {
+          const caption = htmlToText(st.description || "");
+          return [htmlToText(st.number_title || ""), caption === caption.toUpperCase() ? caption.toLowerCase() : caption]
+            .filter(Boolean)
+            .join(" ");
+        })
+        .filter(Boolean);
+      history = {
+        heading: cleanTitle(sec.heading || ""),
+        text: [htmlToText(sec.description || ""), stats.join("\n\n")].filter(Boolean).join("\n\n"),
+      };
     }
   }
 

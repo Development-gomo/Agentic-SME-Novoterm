@@ -120,6 +120,10 @@ export type Video = {
   uploadDate: string;
   /** The service or industry page the video's "Läs mer" action points to. */
   relatedPage: string;
+  /** The page's "Höjdpunkter" list (empty if the page has none). */
+  highlights: string[];
+  /** The call-to-action block under the video ("Behöver du hjälp …?"), or null. */
+  callToAction: { title: string; text: string } | null;
 };
 
 export type TeamMember = {

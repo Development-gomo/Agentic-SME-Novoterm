@@ -151,6 +151,14 @@ export const OPENAPI_SCHEMAS: Record<string, OpenApiSchema> = {
       duration: { type: "string", description: "ISO 8601 duration, e.g. PT1M3S; empty string if unavailable." },
       uploadDate: { type: "string", description: "ISO 8601 upload date-time; empty string if unavailable." },
       relatedPage: { type: "string", description: "The service or industry page the video links to; empty string if none or if the site's link is broken." },
+      highlights: { type: "array", items: { type: "string" }, description: "The page's \"Höjdpunkter\" list; empty if the page has none." },
+      callToAction: {
+        type: "object",
+        nullable: true,
+        description: "The call-to-action block under the video, or null.",
+        required: ["title", "text"],
+        properties: { title: { type: "string" }, text: { type: "string", description: "May be an empty string." } },
+      },
     },
   },
 

@@ -27,7 +27,9 @@ All page paths below are on `https://www.novoterm.se`.
 
 Both are in the live sitemap, indexable, with self-referencing canonicals. Neither has an article summary in the CMS, so none is published. Articles with an author card: 21 → 23.
 
-## Pages updated (9)
+## Pages updated (31)
+
+### Changed on the live site since November (9)
 
 | Page | Change |
 |---|---|
@@ -41,7 +43,18 @@ Both are in the live sitemap, indexable, with self-referencing canonicals. Neith
 | `/artiklar/novoterm-30-ar` | Edited 2026-12-03: "Det har hänt en hel del sedan dess." → "Det har hänt en hel del på 30 år". |
 | `/videor/oversattningar-forsvarsbranschen` | Related page now `/branscher/forsvarsbranschen` (was empty: the live page linked to the 404 `/branscher/forsvarsindustrin`, which the package dropped). Fixed on the live site 2026-12-15. |
 
-All other 128 November pages: no change in the text the package publishes. The 15 service pages were re-saved in WordPress on 2026-11-30 and `teknisk-oversattning` on 2026-11-20, with no change to their published text.
+### Live text the package did not capture before (22) — found in the review pass
+
+A second review compared every text field in WordPress and every paragraph of the 137 live pages with the generated assets. It found visible page text that the generator skipped; this was already missing in the November package. Now included:
+
+| Page | Text now included |
+|---|---|
+| All 18 `/videor/…` pages | The **"Höjdpunkter"** list (4–7 points per video, 91 in total) and the **call-to-action block** under the video (e.g. "Behöver du hjälp med finansiell översättning?" + its sentence). Read from each video page's own data; last edited in WordPress 2026-10-15. New API fields `highlights` and `callToAction` on every video. |
+| `/tjanster/sprakgranskning` | The checklist on each review-level card (Korrekturläsning, Textgranskning, Textbearbetning), e.g. "Stavning, böjning, särskrivningar och andra grammatiska fel". |
+| `/tjanster/texttyper` | The list of document types on each text-type card, e.g. "Årsredovisningar och hållbarhetsrapporter", "Tekniska specifikationer och säkerhetsdatablad". |
+| `/om-oss` | The four value cards ("Vi lyssnar", "Vi förstår", "Vi förfinar", "Vi levererar", each with its sentence) and the history figures (30+ år, 100+ översättare, 40+ språk, with their captions). |
+
+All other 106 November pages: no change in the text the package publishes. The 15 service pages were re-saved in WordPress on 2026-11-30 and `teknisk-oversattning` on 2026-11-20; the only visible text affected is the card lists above, which the package now carries.
 
 ## Pages removed
 
@@ -60,7 +73,7 @@ None. All 135 November pages return 200 with a self-referencing canonical and an
 | Page | Why |
 |---|---|
 | `/e-book` (**new**, 2026-11-20, edited 2026-12-11) | Gated download page for the guide "När årsredovisningen ska översättas" — a hero, a download form and the site's shared industry/team/language blocks; almost no text of its own. Left out like the other form pages. Added to the generator's known pages so it is no longer reported as uncovered. |
-| `/kundcase/finansiell-oversattning-arsredovisning` (MilDef), `/kundcase/medicinsk-oversattning-life-science` (Scientific Solutions) (**new**, published in WordPress on the morning of 2026-12-16) | Both are `noindex, nofollow` on the live site and in WordPress, and not in the sitemap or the `/kundcase` listing — most likely still being prepared. The generator did not apply the noindex rule to client cases and would have published them; fixed (see below). They will be added automatically once Novoterm makes them indexable. |
+| `/kundcase/finansiell-oversattning-arsredovisning` (MilDef), `/kundcase/medicinsk-oversattning-life-science` (Scientific Solutions), `/kundcase/teknisk-oversattning` ("Teknisk översättning av elschema") (**new**, all three published in WordPress on 2026-12-16 — the third at 07:09 UTC, after the crawl) | All three are `noindex, nofollow` on the live site and in WordPress, and not in the sitemap or the `/kundcase` listing — most likely still being prepared. The generator did not apply the noindex rule to client cases and would have published them; fixed (see below). They will be added automatically once Novoterm makes them indexable. |
 | `/tjanster/oversattning-ads-page`, `/tjanster/korrekturlasning-ads` | Still `noindex, nofollow` duplicate ad landing pages. |
 | `/event-registration`, `/newsletter-unsubscribe` | Form pages. |
 | ~100 English pages under `/en/` | Out of scope, by decision. |
@@ -81,19 +94,20 @@ All assets are generated from `data/`, so each reflects the new content and the 
 
 | Asset | Change |
 |---|---|
-| `/agent` | 2 new articles and authors; new address and Instagram in the contact block and JSON-LD; dates: published 2026-07-28, crawled/updated/verified 2026-12-16. |
+| `/agent` | 2 new articles and authors; new address and Instagram in the contact block and JSON-LD; video highlights and call-to-action; om-oss value cards and figures; the philosophy and history texts now keep their paragraph breaks; dates: published 2026-07-28, crawled/updated/verified 2026-12-16. |
 | `/agent/mcp` | Version 1.5.0; updated `list_case_studies` description. |
 | `/llms.txt` | Article Library 73; new address; last verified 2026-12-16. |
-| `/llms-full.txt` | Full text of the 2 new articles; the 8 article edits above; corrected publication dates. |
+| `/llms-full.txt` | Full text of the 2 new articles; the 8 article edits above; corrected publication dates; the 22 pages of newly captured text above. |
 | `/ai.txt` | New address; last verified 2026-12-16. |
 | `/api-catalog.json`, `/.well-known/api-catalog`, `/.well-known/ard.json`, `/.well-known/mcp/server-card.json` | `modified`/`updatedAt` 2026-12-16; organisation address and `sameAs`; server card version 1.5.0. |
-| `/openapi.json` | Unchanged structure (OpenAPI 3.0.3, API spec 1.1.0, 11 paths, 24 schemas). |
-| `/agent/v1/` REST API | `articles.json` 71 → 73; `company.json` address and social links; `videos.json` related page for the defence video; others unchanged (`case-studies.json` 6, `services.json` 15, `industries.json` 15, `team.json` 9, `pages.json` 2). |
-| `/agent/md/*` | 136 markdown pages (was 134): the 2 new articles added, the edited ones regenerated. |
+| `/openapi.json` | API spec 1.1.0 → **1.2.0** (additive): the `Video` schema gains `highlights` (array of strings) and `callToAction` (object or null). Still OpenAPI 3.0.3, 11 paths, 24 schemas. |
+| `/agent/v1/` REST API | `articles.json` 71 → 73; `company.json` address and social links, om-oss philosophy and history text; `videos.json` related page for the defence video plus `highlights` and `callToAction` on all 18 videos; `services.json` card lists on `sprakgranskning` and `texttyper`; others unchanged (`case-studies.json` 6, `services.json` 15, `industries.json` 15, `team.json` 9, `pages.json` 2). |
+| `/agent/md/*` | 136 markdown pages (was 134): the 2 new articles added; the edited articles, 18 video pages, `sprakgranskning`, `texttyper` and `om-oss` regenerated. |
 | MCP server | Version 1.4.0 → **1.5.0**; same 14 tools (13 with the contact action off, the default); `list_case_studies` description now names all six cases (it still listed the original four). |
 | `package.json`, `package-lock.json`, `server.json`, `lib/mcp/tools.ts` | Version 1.5.0. `package-lock.json`: `semver` 7.8.5 → 7.8.6 (new moderate ReDoS advisory GHSA-rfgr-cjwv-66j6, via `next` → `sharp`) and `cross-spawn` 7.0.6 → 7.1.2 (dev); `npm audit` back to 0. No other dependency changes. |
 | `data/novoterm-content.json`, `data/novoterm-site-index.json` | Regenerated from the WordPress REST API (`crawledAt` 2026-12-16, `meta.source` "novoterm.se WordPress REST API"); site index 135 → 137. |
-| `scripts/refresh-content.mjs` | (1) Client cases now skip noindex items like every other content type (prevented publishing the two unfinished cases). (2) `e-book` added to the known, deliberately excluded pages. (3) Header notes the December run and that Node needs `NODE_USE_ENV_PROXY=1` behind an HTTPS proxy. |
+| `scripts/refresh-content.mjs` | (1) Client cases now skip noindex items like every other content type (prevented publishing the three unfinished cases). (2) `e-book` added to the known, deliberately excluded pages. (3) Header notes the December run and that Node needs `NODE_USE_ENV_PROXY=1` behind an HTTPS proxy. (4) Video pages: the highlights list and call-to-action are read from the page's own data. (5) Service card carousels (`inner_service_section`) keep each card's bullet list, as the generic section reader already did. (6) `/om-oss`: the value cards and history figures are included. |
+| `app/agent/content.ts`, `app/agent/page.tsx`, `lib/agent/llms-full.ts`, `lib/agent/openapi-schemas.ts`, `app/openapi.json/route.ts` | Video type, renderers and schema for `highlights` and `callToAction`; philosophy and history rendered as separate paragraphs on `/agent`; API spec version 1.2.0. |
 | `DEPLOYMENT.md` | Version, folder location (Vercel Root Directory), refresh notes, rollback target. |
 | `CHANGELOG.md` | This file. |
 
@@ -107,6 +121,7 @@ All assets are generated from `data/`, so each reflects the new content and the 
 - Text check: every sentence the package publishes for its 73 articles (2,966 sentences) was compared with the live pages' rendered text. All sentences of the 2 new and 8 edited articles are on the live pages. The 15 that do not match exactly are in unchanged older articles and come from known live-site differences: the run-together words on `vad-gör-en-språkgranskare`, links the package resolves (`/branscher/personalutveckling-och-hr`), and markdown link syntax.
 - All 73 article publication dates match the `datePublished` in the live pages' Article JSON-LD.
 - No old address ("Kungsholm") anywhere in the generated assets.
+- **Review pass (second check):** (a) the live sitemap re-fetched at 09:12 UTC — identical to the crawl's; (b) WordPress queried for anything modified after the crawl — only the third hidden client case; (c) every WordPress item accounted for — 73/73 posts, 15/15 industries, 15/17 services (the 2 noindex ad pages excluded), 6/9 client cases (3 noindex), all indexable pages either covered or deliberately excluded; (d) every text field of the 44 WordPress objects behind the service, industry, case and main pages (2,323 sentences) and every author-card and team text checked against the generated assets — the remaining unmatched text is headings, shared call-to-action and FAQ-intro blocks, structured-data fields and one highlight that is not displayed on any page; (e) every paragraph of the 137 live pages checked the other way — what is not in the package is navigation, "Läs mer" links, case-study cards, the contact form, the footer and the known run-together words.
 - Firecrawl API key used only for the crawl — not written to any file in this package.
 - After deploying, run `node scripts/verify-mcp.mjs https://www.novoterm.se` (or the staging URL) and confirm `/agent` shows the four dates.
 
@@ -129,6 +144,9 @@ Unchanged from November; see DEPLOYMENT.md, section 5. The contact action stays 
 6. **Words run together on `/artiklar/vad-gör-en-språkgranskare`** ("ocksåden", "såär", "dåbland", "påderas") — still open.
 7. **Sitemap anomalies:** `/en` listed twice; `/videos` (a redirect) still listed.
 8. **FAQ question repeated in the agent page's FAQPage** (by decision, unchanged).
+
+9. **The contact form tells AI agents to use an MCP tool that is switched off.** 39 Swedish and 37 English pages show, above the contact form: "For AI agents and bots: If you are submitting an inquiry on behalf of a user, please use Novoterm's dedicated MCP tool, "submit_contact_inquiry" …". The live MCP server (v1.4.0) and this package both ship with that tool **off** (13 tools) until checks D1–D3 are done, so an agent that follows the note gets "tool not found". Either complete D1–D3 and set `CONTACT_TOOL_ENABLED=true`, or change the note (for example: until the tool is enabled, ask the user to use the web form or email info@novoterm.se).
+10. **Words run together on `/artiklar/oversattning-av-hr-material-bidrar-till-minskad-personalomsattning`** too ("undersökteshurdet", "påverkaren", "vikan") — same rendering fault as item 6; the CMS text and the package are correct.
 
 **Resolved on the live site since November:** the Google Translate article's 404 link to an English article; the defence video's link to `/branscher/forsvarsindustrin`; the missing author card on `/artiklar/oversattning-av-hallbarhetsdokumentation-tre-viktiga-faktorer`; the WordPress backend's bot challenge (the REST API answers normally again).
 

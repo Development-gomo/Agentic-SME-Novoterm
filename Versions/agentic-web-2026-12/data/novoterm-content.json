@@ -2,7 +2,7 @@
   "meta": {
     "source": "novoterm.se WordPress REST API",
     "crawledAt": "2026-12-16",
-    "generatedAt": "2026-12-16T06:23:25.464Z"
+    "generatedAt": "2026-12-16T09:19:33.704Z"
   },
   "services": [
     {
@@ -44,23 +44,23 @@
           "items": [
             {
               "title": "Finansiella dokument",
-              "content": "Informationen i finansiella dokument riktar sig främst till befintliga aktieägare och potentiella investerare. Översättning av finansiella texter kräver därför språklig precision, specialiserad terminologi och förståelse för företagets verksamhet."
+              "content": "Informationen i finansiella dokument riktar sig främst till befintliga aktieägare och potentiella investerare. Översättning av finansiella texter kräver därför språklig precision, specialiserad terminologi och förståelse för företagets verksamhet. (Årsredovisningar och hållbarhetsrapporter, Delårs- och kvartalsrapporter, Prospekt och investeringsmemorandum, Finansiella analyser och marknadsrapporter, Årsstämmodokument)"
             },
             {
               "title": "Juridiska texter",
-              "content": "Översättning av juridiska dokument ställer höga krav på exakthet, terminologisk kunskap och språklig konsekvens. Innehållet måste återges korrekt utan att betydelser förskjuts eller att någon information går förlorad."
+              "content": "Översättning av juridiska dokument ställer höga krav på exakthet, terminologisk kunskap och språklig konsekvens. Innehållet måste återges korrekt utan att betydelser förskjuts eller att någon information går förlorad. (Avtal, kontrakt och villkor, Policyer och uppförandekoder, Bolagsordningar och stadgar, GDPR- och dataskyddsdokument, Myndighetsbeslut och föreskrifter)"
             },
             {
               "title": "Tekniska texter",
-              "content": "Teknisk dokumentation ska vara strukturerad, terminologiskt korrekt och följa etablerade branschstandarder. Att översättningen är tydlig och begriplig är avgörande för säkerhet, funktion och användarupplevelse."
+              "content": "Teknisk dokumentation ska vara strukturerad, terminologiskt korrekt och följa etablerade branschstandarder. Att översättningen är tydlig och begriplig är avgörande för säkerhet, funktion och användarupplevelse. (Bruksanvisningar och installationsmanualer, Tekniska specifikationer och säkerhetsdatablad, System- och mjukvarudokumentation, Upphandlingsunderlag och anbudssvar, Drift- och underhållsdokumentation)"
             },
             {
               "title": "Marknads- och webbkommunikation",
-              "content": "Kommunikativa texter behöver fungera väl i sitt sammanhang och nå fram till sin målgrupp. Översättningen måste ha rätt tonalitet, vara kulturellt anpassad samt tilltalande och övertygande för läsaren."
+              "content": "Kommunikativa texter behöver fungera väl i sitt sammanhang och nå fram till sin målgrupp. Översättningen måste ha rätt tonalitet, vara kulturellt anpassad samt tilltalande och övertygande för läsaren. (Webbplatser och e-handelstexter, Produktbeskrivningar, Broschyrer och kampanjmaterial, Pressmeddelanden, Inlägg för sociala medier)"
             },
             {
               "title": "Utbildnings- och presentationsmaterial",
-              "content": "Utbildnings- och presentationsmaterial ska vara pedagogiskt, konsekvent och lätt att ta till sig. Handlar det om material för internt bruk, bör det också spegla företagets kultur och tone of voice. Allt detta behöver bibehållas i en översättning."
+              "content": "Utbildnings- och presentationsmaterial ska vara pedagogiskt, konsekvent och lätt att ta till sig. Handlar det om material för internt bruk, bör det också spegla företagets kultur och tone of voice. Allt detta behöver bibehållas i en översättning. (Handböcker och interna riktlinjer, Utbildningsmaterial och digitala kurser, Presentationer och talmanus, Enkäter och undersökningar, Informationsmaterial)"
             }
           ]
         },
@@ -1009,15 +1009,15 @@
           "items": [
             {
               "title": "Korrekturläsning – nivå 1",
-              "content": "Korrekturläsning är en granskning på textens yta, utan att dyka ner på djupet. Alla texter gynnas av en korrekturläsning eftersom det är lätt att man som skribent drabbas av ”textblindhet”. Det innebär att hjärnan tolkar och läser texten såsom den var tänkt, inte hur den faktiskt är skriven. Korrekturläsning innebär att bland annat se över:"
+              "content": "Korrekturläsning är en granskning på textens yta, utan att dyka ner på djupet. Alla texter gynnas av en korrekturläsning eftersom det är lätt att man som skribent drabbas av ”textblindhet”. Det innebär att hjärnan tolkar och läser texten såsom den var tänkt, inte hur den faktiskt är skriven. Korrekturläsning innebär att bland annat se över: (Stavning, böjning, särskrivningar och andra grammatiska fel, Formateringar och konsekvent utformning av texten, Skiljetecken, förkortningar och sifferuttryck, Syftningsfel och språkliga uttryck)"
             },
             {
               "title": "Textgranskning – nivå 2",
-              "content": "Textgranskning innebär att vi arbetar djupare med texten för att göra den tydligare, mer sammanhängande och bättre anpassad för sin målgrupp. Utöver den språkliga kontroll som ingår i korrekturläsning ser vi över hur texten fungerar som helhet. Textgranskning innefattar bland annat en översyn av:"
+              "content": "Textgranskning innebär att vi arbetar djupare med texten för att göra den tydligare, mer sammanhängande och bättre anpassad för sin målgrupp. Utöver den språkliga kontroll som ingår i korrekturläsning ser vi över hur texten fungerar som helhet. Textgranskning innefattar bland annat en översyn av: (Meningsbyggnad utifrån läsvänlighet, Stil och tonalitet, Ordval och konsekvens, Språkligt flyt)"
             },
             {
               "title": "Textbearbetning – nivå 3",
-              "content": "Textbearbetning är den mest genomgripande nivån och inkluderar både korrekturläsning och textgranskning. Här arbetar vi med textens helhet – struktur, logik och genomslagskraft – och gör vid behov omfattande omarbetningar för att säkerställa att den är tydlig och tilltalande för sin målgrupp. Vi ser bland annat över:"
+              "content": "Textbearbetning är den mest genomgripande nivån och inkluderar både korrekturläsning och textgranskning. Här arbetar vi med textens helhet – struktur, logik och genomslagskraft – och gör vid behov omfattande omarbetningar för att säkerställa att den är tydlig och tilltalande för sin målgrupp. Vi ser bland annat över: (Terminologi, konsekvens och formuleringar, Struktur, disposition, styckeindelning och rubriksättning, Målgrupps- och kulturanpassning, Textens logik, innehåll och röda tråd)"
             }
           ]
         },
@@ -3881,11 +3881,11 @@
     },
     "philosophy": {
       "heading": "Vi lyssnar. Vi förstår. Vi översätter.",
-      "text": "För oss är översättning mer än att bara ersätta ord på ett språk med ord på ett annat språk – det handlar om att förstå människor, sammanhang och intentioner. Nyfiken inställning och aktiv dialog som leder till en djupare förståelse är två grundstenar i hur vi närmar oss nya uppdrag och kunder. Därefter översätter vi texten och finslipar översättningen noggrant tills budskapet sitter perfekt.\n\nVi har valt att vara ett litet men hängivet gäng för att vi gillar tanken på den lilla, genuina kvartersbutiken mer än det stora, anonyma köpcentrumet. Hos oss får du ett professionellt bemötande men också en personlig kundupplevelse. Du blir aldrig bara ett kundnummer i ett CRM-system eller ”någon” som ska ha sin översättning på tisdag.\n\nDu får en egen projektledare som lär känna dig och ert företag och sätter sig in i er verksamhet, profil och tone of voice – och som faktiskt kommer ihåg och har stenkoll på era tidigare uppdrag. Dina texter riskerar inte att försvinna i ett hav av människor eller i en anonym webbportal.\n\nKort sagt: du får den lilla byråns engagemang och personliga relation och den stora byråns bredd och kapacitet. En kompetent översättningsbyrå och språkrådgivare i kvartersbutiksformat, helt enkelt."
+      "text": "För oss är översättning mer än att bara ersätta ord på ett språk med ord på ett annat språk – det handlar om att förstå människor, sammanhang och intentioner. Nyfiken inställning och aktiv dialog som leder till en djupare förståelse är två grundstenar i hur vi närmar oss nya uppdrag och kunder. Därefter översätter vi texten och finslipar översättningen noggrant tills budskapet sitter perfekt.\n\nVi har valt att vara ett litet men hängivet gäng för att vi gillar tanken på den lilla, genuina kvartersbutiken mer än det stora, anonyma köpcentrumet. Hos oss får du ett professionellt bemötande men också en personlig kundupplevelse. Du blir aldrig bara ett kundnummer i ett CRM-system eller ”någon” som ska ha sin översättning på tisdag.\n\nDu får en egen projektledare som lär känna dig och ert företag och sätter sig in i er verksamhet, profil och tone of voice – och som faktiskt kommer ihåg och har stenkoll på era tidigare uppdrag. Dina texter riskerar inte att försvinna i ett hav av människor eller i en anonym webbportal.\n\nKort sagt: du får den lilla byråns engagemang och personliga relation och den stora byråns bredd och kapacitet. En kompetent översättningsbyrå och språkrådgivare i kvartersbutiksformat, helt enkelt.\n\nVi lyssnar: Vi arbetar nära dig för att förstå syfte, målgrupp och sammanhang.\n\nVi förstår: Vi analyserar uppdraget och matchar det med rätt språkexpert och arbetssätt.\n\nVi förfinar: Vi förfinar din text med språklig precision, både vid översättning och språkgranskning.\n\nVi levererar: Vi levererar kvalitetssäkrade texter, redo att användas i din verksamhet."
     },
     "history": {
       "heading": "Vi får dina ord att landa rätt – i 30 år till",
-      "text": "Novoterm Translation grundades 1996. Grundarnas idé var enkel: våra kunder ska kunna nå ut till sina målgrupper, på deras modersmål, med viktig information som är korrekt, tydlig och välformulerad.\n\nVi har arbetat utifrån den här grundidén i 30 år. Sedan 1996 har vi hjälpt företag och organisationer att nå ut på många olika språk utan att tappa själ, precision eller stil. I dag är vi nio personer på kontoret i Stockholm, alla med olika kompetenser och skills.\n\nMen egentligen är vi över hundra – inte bara nio\n\nUnder årens lopp har vi byggt upp ett nätverk av ett hundratal noggrant utvalda frilansöversättare – våra internationella kollegor och språkexperter. Många av dem har arbetat med oss i många år, några till och med sedan starten. Det ger en kontinuitet både för oss och för våra kunder där vi kan dra nytta av översättarnas erfarenhet över tid. Vi arbetar nära dem, känner väl till deras styrkor och specialområden och lägger stor vikt vid relationen till dem, eftersom vi vet att allt detta sammantaget är vad som krävs för att du ska få bästa möjliga leverans. Det gör det lätt för våra projektledare att välja ut rätt översättare utifrån ditt uppdrags speciella karaktär och förutsättningar.\n\nVi vill inte bara utföra ett uppdrag. Vi vill leverera en översättning av högsta kvalitet, så att du blir nöjd, riktigt nöjd. Vi tror att det är därför så många av våra kunder återkommer år efter år."
+      "text": "Novoterm Translation grundades 1996. Grundarnas idé var enkel: våra kunder ska kunna nå ut till sina målgrupper, på deras modersmål, med viktig information som är korrekt, tydlig och välformulerad.\n\nVi har arbetat utifrån den här grundidén i 30 år. Sedan 1996 har vi hjälpt företag och organisationer att nå ut på många olika språk utan att tappa själ, precision eller stil. I dag är vi nio personer på kontoret i Stockholm, alla med olika kompetenser och skills.\n\nMen egentligen är vi över hundra – inte bara nio\n\nUnder årens lopp har vi byggt upp ett nätverk av ett hundratal noggrant utvalda frilansöversättare – våra internationella kollegor och språkexperter. Många av dem har arbetat med oss i många år, några till och med sedan starten. Det ger en kontinuitet både för oss och för våra kunder där vi kan dra nytta av översättarnas erfarenhet över tid. Vi arbetar nära dem, känner väl till deras styrkor och specialområden och lägger stor vikt vid relationen till dem, eftersom vi vet att allt detta sammantaget är vad som krävs för att du ska få bästa möjliga leverans. Det gör det lätt för våra projektledare att välja ut rätt översättare utifrån ditt uppdrags speciella karaktär och förutsättningar.\n\nVi vill inte bara utföra ett uppdrag. Vi vill leverera en översättning av högsta kvalitet, så att du blir nöjd, riktigt nöjd. Vi tror att det är därför så många av våra kunder återkommer år efter år.\n\n30+ år av språktjänster med premiumkvalitet\n\n100+ översättare i vårt nätverk – noggrant utvalda av oss\n\n40+ språk för global kommunikation"
     }
   },
   "pages": [
@@ -4177,7 +4177,18 @@
       "thumbnailUrl": "https://i.ytimg.com/vi/BLMoCV4myx0/maxresdefault.jpg",
       "duration": "PT1M5S",
       "uploadDate": "2026-09-03T05:08:56Z",
-      "relatedPage": "https://www.novoterm.se/kontakta-oss"
+      "relatedPage": "https://www.novoterm.se/kontakta-oss",
+      "highlights": [
+        "Fördelar med AI-översättning, bland annat snabbhet och kostnadseffektivitet",
+        "Vanliga utmaningar med idiom och komplexa meningsstrukturer",
+        "Hur dubbeltydighet, kulturella nyanser och humor kan påverka betydelsen",
+        "Varför fel eller otydligheter i originaltexten kan följa med in i översättningen",
+        "Hur mänsklig efterredigering kan förbättra kvaliteten på AI-översatt innehåll"
+      ],
+      "callToAction": {
+        "title": "Behöver du hjälp att välja rätt översättningsmetod?",
+        "text": "Om AI-översättning, professionell mänsklig översättning eller en kombination passar bäst beror på din text, budget, tidsram och dina kvalitetskrav. Novoterm hjälper dig att hitta den lösning som passar ditt innehåll bäst."
+      }
     },
     {
       "slug": "finansiell-oversattning-arsredovisningar-rapporter-prospekt",
@@ -4188,7 +4199,20 @@
       "thumbnailUrl": "https://i.ytimg.com/vi/Mw_wEf35tBE/maxresdefault.jpg",
       "duration": "PT1M2S",
       "uploadDate": "2023-07-18T04:54:52Z",
-      "relatedPage": "https://www.novoterm.se/branscher/finansiell-oversattning"
+      "relatedPage": "https://www.novoterm.se/branscher/finansiell-oversattning",
+      "highlights": [
+        "Specialister på finansiell översättning",
+        "Översättning av årsredovisningar och delårsrapporter",
+        "Expertis inom marknads- och riskanalyser",
+        "Hög förståelse för sekretesskrav och insiderregler",
+        "Betrodd partner till banker, investmentbolag, advokatbyråer och kommunikationsbyråer",
+        "Kvalitetssäkrade översättningar med branschspecialiserade översättare",
+        "Stöd för internationell finansiell kommunikation"
+      ],
+      "callToAction": {
+        "title": "Behöver du hjälp med finansiell översättning?",
+        "text": "Säkerställ att årsredovisningar, prospekt och finansiella rapporter översätts korrekt av specialister med erfarenhet av finansbranschen."
+      }
     },
     {
       "slug": "juridisk-oversattning-avtal-rattsliga-dokument-affarsjuridik",
@@ -4199,7 +4223,18 @@
       "thumbnailUrl": "https://i.ytimg.com/vi/rSRe0S4-0P8/maxresdefault.jpg",
       "duration": "PT1M2S",
       "uploadDate": "2023-07-18T04:57:22Z",
-      "relatedPage": "https://www.novoterm.se/branscher/juridisk-oversattning"
+      "relatedPage": "https://www.novoterm.se/branscher/juridisk-oversattning",
+      "highlights": [
+        "Specialiserade juridiska översättningar för företag och advokatbyråer",
+        "Översättning av avtal, bolagshandlingar och rättsliga dokument",
+        "Juridiska facköversättare med specialistkunskap inom juridisk terminologi",
+        "Hög noggrannhet och konsekvens i juridiskt komplexa texter",
+        "Strikt sekretess och kvalitetssäkrade arbetsprocesser"
+      ],
+      "callToAction": {
+        "title": "Behöver du hjälp med juridisk översättning?",
+        "text": "Säkerställ att juridiska dokument översätts korrekt av specialiserade översättare med juridisk expertis."
+      }
     },
     {
       "slug": "medicinsk-oversattning-lakemedel-medicinteknik-life-science",
@@ -4210,7 +4245,18 @@
       "thumbnailUrl": "https://i.ytimg.com/vi/-tXL7aYMjt8/maxresdefault.jpg",
       "duration": "PT1M11S",
       "uploadDate": "2023-07-18T04:56:06Z",
-      "relatedPage": "https://www.novoterm.se/branscher/medicinsk-oversattning"
+      "relatedPage": "https://www.novoterm.se/branscher/medicinsk-oversattning",
+      "highlights": [
+        "Specialiserade medicinska översättningar för läkemedel, life science, vård och medicinteknik",
+        "Översättning av patientinformation, forskningsrapporter, kliniska studier och medicinsk dokumentation",
+        "Hög terminologisk precision där korrekthet är avgörande för patientsäkerhet och regelefterlevnad",
+        "Erfarna medicinska facköversättare med specialistkunskap inom olika medicinska områden",
+        "Strikt sekretess och kvalitetssäkrade processer för känsliga medicinska och forskningsrelaterade texter"
+      ],
+      "callToAction": {
+        "title": "Behöver du hjälp med medicinsk översättning?",
+        "text": "Säkerställ att medicinska texter översätts korrekt av specialiserade facköversättare med erfarenhet av läkemedel, medicinteknik och life science."
+      }
     },
     {
       "slug": "oversattning-spraktjanster",
@@ -4221,7 +4267,18 @@
       "thumbnailUrl": "https://i.ytimg.com/vi/EMeTPSO8QKM/maxresdefault.jpg",
       "duration": "PT1M4S",
       "uploadDate": "2024-09-25T07:00:13Z",
-      "relatedPage": "https://www.novoterm.se/kontakta-oss"
+      "relatedPage": "https://www.novoterm.se/kontakta-oss",
+      "highlights": [
+        "Väletablerat översättningsföretag med erfarenhet sedan 1996",
+        "Översättning och språkgranskning för företag på fler än 40 språk",
+        "Hjälper företag att nå marknader, medarbetare och intressenter på flera språk",
+        "Fokus på hög kvalitet, personlig service och tydlig kommunikation",
+        "Erbjuder även textbearbetning och korrekturläsning för professionella företagstexter"
+      ],
+      "callToAction": {
+        "title": "Behöver du hjälp med att översätta eller granska företagets texter?",
+        "text": ""
+      }
     },
     {
       "slug": "specialiserad-oversattning-av-hallbarhetsdokument",
@@ -4232,7 +4289,18 @@
       "thumbnailUrl": "https://i.ytimg.com/vi/xPtR0VE6t8w/maxresdefault.jpg",
       "duration": "PT1M7S",
       "uploadDate": "2026-09-03T05:16:26Z",
-      "relatedPage": "https://www.novoterm.se/branscher/hallbarhet"
+      "relatedPage": "https://www.novoterm.se/branscher/hallbarhet",
+      "highlights": [
+        "Specialiserad översättning av hållbarhetsrapporter och relaterad dokumentation",
+        "Korrekt och konsekvent hållbarhetsterminologi på olika språk",
+        "Anpassning av tonalitet och språk till olika intressentgrupper",
+        "Tydlig och tillförlitlig kommunikation av hållbarhetsinformation och data",
+        "Hänsyn till internationella riktlinjer, standarder och rapporteringskrav"
+      ],
+      "callToAction": {
+        "title": "Behöver du hjälp med att översätta hållbarhetsdokument?",
+        "text": "Säkerställ att dina hållbarhetsrapporter och andra dokument är korrekta, konsekventa och anpassade till rätt målgrupp. Novoterms specialiserade översättare hjälper dig att kommunicera ditt hållbarhetsarbete tydligt på olika språk och marknader."
+      }
     },
     {
       "slug": "teknisk-oversattning-manualer-specifikationer-tekniska-dokument",
@@ -4243,7 +4311,18 @@
       "thumbnailUrl": "https://i.ytimg.com/vi/_T_x7VWbSvE/maxresdefault.jpg",
       "duration": "PT1M9S",
       "uploadDate": "2023-07-18T04:59:55Z",
-      "relatedPage": "https://www.novoterm.se/branscher/teknisk-oversattning"
+      "relatedPage": "https://www.novoterm.se/branscher/teknisk-oversattning",
+      "highlights": [
+        "Teknisk översättning till fler än 40 språk",
+        "Översättning av specifikationer, manualer och teknisk dokumentation",
+        "Facköversättare med teknisk branschkunskap",
+        "CAT-verktyg för konsekvent terminologi och effektiv hantering av stora textmängder",
+        "Erfarenhet från tekniska områden som fordon, bygg, flygteknik, miljöteknik och telekommunikation"
+      ],
+      "callToAction": {
+        "title": "Behöver du hjälp med teknisk översättning?",
+        "text": "Säkerställ att dina tekniska dokument översätts korrekt av facköversättare med rätt ämneskunskap."
+      }
     },
     {
       "slug": "varfor-finansoversattningar-behover-en-specialiserad-oversattare",
@@ -4254,7 +4333,18 @@
       "thumbnailUrl": "https://i.ytimg.com/vi/69fuOpRuJy0/maxresdefault.jpg",
       "duration": "PT1M6S",
       "uploadDate": "2026-09-03T05:25:58Z",
-      "relatedPage": "https://www.novoterm.se/branscher/finansiell-oversattning"
+      "relatedPage": "https://www.novoterm.se/branscher/finansiell-oversattning",
+      "highlights": [
+        "Specialistkunskap inom ekonomi, finans och finansiell terminologi",
+        "Förståelse för relevanta standarder, formalia och regelverk",
+        "Rätt ordval och tonalitet för olika typer av finansiella texter",
+        "Förmåga att bedöma om terminologi, siffror och påståenden är rimliga i sitt sammanhang",
+        "Finansöversättningar som är korrekta, koncisa och naturliga på målspråket"
+      ],
+      "callToAction": {
+        "title": "Behöver du hjälp med finansöversättning?",
+        "text": "Finansiella dokument kräver precision, konsekvent terminologi och förståelse för ämnesområdet. Novoterms specialiserade finansöversättare hjälper dig att säkerställa att innehållet är korrekt, tydligt och anpassat till rätt målgrupp och marknad."
+      }
     },
     {
       "slug": "webb-it-oversattning-professionella-oversattare",
@@ -4265,7 +4355,17 @@
       "thumbnailUrl": "https://i.ytimg.com/vi/YygTFcCZiqs/maxresdefault.jpg",
       "duration": "PT1M2S",
       "uploadDate": "2024-10-18T05:49:49Z",
-      "relatedPage": "https://www.novoterm.se/branscher/it-oversattning"
+      "relatedPage": "https://www.novoterm.se/branscher/it-oversattning",
+      "highlights": [
+        "Översättning av texter för digital publicering till ett 40-tal språk",
+        "Anpassning av innehåll för hemsidor, digitala utbildningar och produktinformation för onlineförsäljning",
+        "Hantering av många olika filformat och digitala plattformar",
+        "Möjlighet att arbeta direkt i WordPress via plugin"
+      ],
+      "callToAction": {
+        "title": "Behöver du hjälp med webb- och IT-översättning?",
+        "text": "Gör ditt digitala innehåll tillgängligt på fler marknader med professionella översättningar anpassade för webb, IT och digital publicering."
+      }
     },
     {
       "slug": "oversattning-bygg-konstruktion",
@@ -4276,7 +4376,18 @@
       "thumbnailUrl": "https://i.ytimg.com/vi/lkuicrvml7g/maxresdefault.jpg",
       "duration": "PT1M2S",
       "uploadDate": "2024-09-02T05:43:58Z",
-      "relatedPage": "https://www.novoterm.se/branscher/bygg-och-konstruktion"
+      "relatedPage": "https://www.novoterm.se/branscher/bygg-och-konstruktion",
+      "highlights": [
+        "Översättning av bygg- och konstruktionsdokument till fler än 40 språk",
+        "Stöd för upphandlingar, kontrakt, projektbeskrivningar och planskisser",
+        "Översättning av säkerhetsföreskrifter och teknisk dokumentation",
+        "Nära dialog för att säkerställa korrekt och tydlig kommunikation",
+        "Fokus på teknisk precision och konsekvent branschterminologi"
+      ],
+      "callToAction": {
+        "title": "Behöver du hjälp med att översätta bygg- och konstruktionsdokument?",
+        "text": "Säkerställ att dina upphandlingar, kontrakt, säkerhetsföreskrifter och tekniska dokument är tydliga, korrekta och anpassade för rätt mottagare."
+      }
     },
     {
       "slug": "oversattning-energisektorn",
@@ -4287,7 +4398,18 @@
       "thumbnailUrl": "https://i.ytimg.com/vi/9D7PJi3emgo/sddefault.jpg",
       "duration": "PT1M3S",
       "uploadDate": "2025-05-30T17:30:55Z",
-      "relatedPage": "https://www.novoterm.se/branscher/energisektorn"
+      "relatedPage": "https://www.novoterm.se/branscher/energisektorn",
+      "highlights": [
+        "Översättning av dokument och kommunikation för företag inom energisektorn",
+        "Stöd för manualer, installationsanvisningar, produktblad och tekniska specifikationer",
+        "Anpassning av texter för global försäljning, användning och upphandling",
+        "Erfarenhet av energi-, miljö-, klimat- och hållbarhetsrelaterade texter",
+        "Fokus på teknisk precision, etablerad terminologi och lokal anpassning"
+      ],
+      "callToAction": {
+        "title": "Behöver du hjälp med att översätta dokument och texter för energisektorn?",
+        "text": "Säkerställ att dina manualer, produktblad, tekniska specifikationer och marknadstexter är tydliga, korrekta och anpassade för rätt målgrupp och marknad."
+      }
     },
     {
       "slug": "oversattning-utbildning-ledarskap",
@@ -4298,7 +4420,18 @@
       "thumbnailUrl": "https://i.ytimg.com/vi/QtTjuAEugqo/maxresdefault.jpg",
       "duration": "PT1M2S",
       "uploadDate": "2024-09-03T09:39:18Z",
-      "relatedPage": "https://www.novoterm.se/branscher/utbildning-och-ledarskap"
+      "relatedPage": "https://www.novoterm.se/branscher/utbildning-och-ledarskap",
+      "highlights": [
+        "Översättning av utbildnings- och ledarskapsmaterial till fler än 40 språk",
+        "Anpassning av innehåll för medarbetare, chefer och flerspråkiga målgrupper",
+        "Stöd för digitala utbildningar, kurser och fysiska föreläsningar",
+        "Fokus på tydlighet, pedagogik och effektiv kunskapsöverföring",
+        "Översättning av presentationer, talmanus, guider och interna utbildningsdokument"
+      ],
+      "callToAction": {
+        "title": "Behöver du hjälp med att översätta utbildnings- och ledarskapsmaterial?",
+        "text": "Säkerställ att dina kursdokument, utbildningstexter och ledarskapsmaterial är tydliga, korrekta och anpassade för alla mottagare – oavsett språk och marknad."
+      }
     },
     {
       "slug": "oversattning-hallbarhet-csr",
@@ -4309,7 +4442,18 @@
       "thumbnailUrl": "https://i.ytimg.com/vi/20QZDJQLPds/maxresdefault.jpg",
       "duration": "PT1M2S",
       "uploadDate": "2024-09-02T05:42:27Z",
-      "relatedPage": "https://www.novoterm.se/branscher/hallbarhet"
+      "relatedPage": "https://www.novoterm.se/branscher/hallbarhet",
+      "highlights": [
+        "Översättning av texter inom hållbarhet, CSR och klimat- och miljöområdet",
+        "Stöd för hållbarhetsrapporter, miljöpolicyer och uppförandekoder",
+        "Anpassning av innehåll efter mottagare, marknad och sammanhang",
+        "Erfarenhet av kunder inom bland annat bygg, mode och livsmedel",
+        "Fokus på korrekt terminologi och högsta kvalitet inom hållbarhetskommunikation"
+      ],
+      "callToAction": {
+        "title": "Behöver du hjälp med översättning inom hållbarhet?",
+        "text": "Säkerställ att era hållbarhetsrapporter, policyer och informationsmaterial översätts korrekt och anpassas för rätt målgrupp."
+      }
     },
     {
       "slug": "oversattning-marknadsforing-pr",
@@ -4320,7 +4464,18 @@
       "thumbnailUrl": "https://i.ytimg.com/vi/xRFiNkU9id8/maxresdefault.jpg",
       "duration": "PT1M3S",
       "uploadDate": "2024-09-02T05:41:23Z",
-      "relatedPage": "https://www.novoterm.se/branscher/marknadsforings-och-pr"
+      "relatedPage": "https://www.novoterm.se/branscher/marknadsforings-och-pr",
+      "highlights": [
+        "Översättning av marknadsförings- och PR-material för flera kanaler",
+        "Anpassning av budskapet efter målgrupp, kultur och marknad",
+        "Stöd för trycksaker, sociala medier, webbsidor och kampanjmaterial",
+        "Möjlighet att SEO-anpassa texter med relevanta nyckelord och fraser",
+        "Fokus på att bevara varumärkets ton, stil och genomslagskraft"
+      ],
+      "callToAction": {
+        "title": "Behöver du hjälp med översättning inom marknadsföring och PR?",
+        "text": "Säkerställ att ditt budskap når fram, engagerar och känns rätt på varje marknad."
+      }
     },
     {
       "slug": "oversattningar-fysisk-digital-sakerhet",
@@ -4331,7 +4486,18 @@
       "thumbnailUrl": "https://i.ytimg.com/vi/JehcUZjJFgM/sddefault.jpg",
       "duration": "PT1M8S",
       "uploadDate": "2025-05-30T17:28:06Z",
-      "relatedPage": "https://www.novoterm.se/branscher/fysisk-och-digital-sakerhet"
+      "relatedPage": "https://www.novoterm.se/branscher/fysisk-och-digital-sakerhet",
+      "highlights": [
+        "Översättningar för företag inom fysisk och digital säkerhet",
+        "Anpassning av språk efter målgrupp, kanal och marknad",
+        "Stöd för webbtexter, produktmanualer och marknadsföringsmaterial",
+        "Fokus på tydligt innehåll, korrekt terminologi och praktisk användbarhet",
+        "Kvalitetssäkrade översättningar med branschförståelse"
+      ],
+      "callToAction": {
+        "title": "Behöver du hjälp med översättning inom fysisk och digital säkerhet?",
+        "text": "Säkerställ att dina texter är tydliga, korrekta och anpassade för rätt målgrupp och marknad."
+      }
     },
     {
       "slug": "oversattningar-forsvarsbranschen",
@@ -4342,7 +4508,18 @@
       "thumbnailUrl": "https://i.ytimg.com/vi/-qb5oamTAs0/maxresdefault.jpg",
       "duration": "PT1M7S",
       "uploadDate": "2025-05-30T13:11:21Z",
-      "relatedPage": "https://www.novoterm.se/branscher/forsvarsbranschen"
+      "relatedPage": "https://www.novoterm.se/branscher/forsvarsbranschen",
+      "highlights": [
+        "Översättningar för företag inom försvar och säkerhet",
+        "Stöd vid upphandlingar, anbud och internationell kommunikation",
+        "Erfarenhet av sekretessbelagd information och branschspecifika regelverk",
+        "Fokus på korrekt terminologi, kulturella nyanser och rätt tonalitet",
+        "Innehåll som anpassas efter tekniskt område, juridisk kontext och mottagare"
+      ],
+      "callToAction": {
+        "title": "Behöver du hjälp med översättning för försvarsbranschen?",
+        "text": "Säkerställ att era texter är korrekta, träffsäkra och anpassade efter både tekniskt område och juridisk kontext."
+      }
     },
     {
       "slug": "oversattningar-hr-personalutveckling",
@@ -4353,7 +4530,18 @@
       "thumbnailUrl": "https://i.ytimg.com/vi/kp-SQxznPzo/maxresdefault.jpg",
       "duration": "PT1M3S",
       "uploadDate": "2024-06-24T13:20:31Z",
-      "relatedPage": "https://www.novoterm.se/branscher/personalutveckling-och-hr"
+      "relatedPage": "https://www.novoterm.se/branscher/personalutveckling-och-hr",
+      "highlights": [
+        "Översättningar inom HR, management och personalutveckling",
+        "Tydliga och väl anpassade texter för olika branscher och marknader",
+        "Stöd för uppförandekoder, rollbeskrivningar och policydokument",
+        "Översättning av internkommunikation och utbildningsmaterial",
+        "Fokus på korrekt, kulturellt relevant och enhetlig kommunikation"
+      ],
+      "callToAction": {
+        "title": "Behöver du hjälp med översättning inom HR och personalutveckling?",
+        "text": "Säkerställ att viktig information når ut till alla medarbetare på ett tydligt, korrekt och inkluderande sätt."
+      }
     },
     {
       "slug": "oversattning-konst-design-mode",
@@ -4364,7 +4552,18 @@
       "thumbnailUrl": "https://i.ytimg.com/vi/7ThPpZL7ARM/maxresdefault.jpg",
       "duration": "PT1M2S",
       "uploadDate": "2024-09-02T05:42:05Z",
-      "relatedPage": "https://www.novoterm.se/branscher/mode-design-och-konst"
+      "relatedPage": "https://www.novoterm.se/branscher/mode-design-och-konst",
+      "highlights": [
+        "Översättningar inom konst, design, mode och kreativa områden",
+        "Stöd för produkttexter, marknadsföring och beskrivande texter om design och konst",
+        "Anpassning efter varje produkts estetik, uttryck och design",
+        "Hänsyn till lokala preferenser, trender och mottagarkultur",
+        "Specialiserade översättare som levererar texter anpassade till nuet och marknaden"
+      ],
+      "callToAction": {
+        "title": "Behöver du hjälp med översättning inom konst, design och mode?",
+        "text": "Säkerställ att dina texter är språkligt korrekta, kulturellt relevanta och anpassade efter marknad."
+      }
     }
   ],
   "testimonials": {

@@ -106,7 +106,13 @@ export function renderCaseStudyBody(c: CaseStudy): string {
 }
 
 export function renderVideoBody(v: Video): string {
-  return join([v.description, v.relatedPage ? `Related page: ${v.relatedPage}` : "", `Source: ${v.url}`]);
+  return join([
+    v.description,
+    v.highlights.length ? `**Höjdpunkter**\n${v.highlights.map((h) => `- ${h}`).join("\n")}` : "",
+    v.callToAction ? join([`**${v.callToAction.title}**`, v.callToAction.text]) : "",
+    v.relatedPage ? `Related page: ${v.relatedPage}` : "",
+    `Source: ${v.url}`,
+  ]);
 }
 
 export function renderArticleBody(a: Article): string {
