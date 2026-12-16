@@ -242,6 +242,7 @@ export default function AgentPage() {
 
       <section id="about">
         <h2>About Novoterm</h2>
+        <div lang="sv">
         {about.homeSections.map((sec) => <SectionBlock key={sec.heading || sec.text} section={sec} />)}
         {about.faqPageSections.map((sec) => <SectionBlock key={sec.heading || sec.text} section={sec} />)}
         {about.ceo && (
@@ -262,12 +263,13 @@ export default function AgentPage() {
             <Paragraphs text={about.history.text} />
           </article>
         )}
+        </div>
       </section>
 
       <section id="services">
         <h2>Services</h2>
         {services.map((s) => (
-          <article key={s.slug}>
+          <article key={s.slug} lang="sv">
             <h3><a href={s.url}>{s.title}</a></h3>
             {s.heading && <p><strong>{s.heading}</strong></p>}
             {s.heroText && <p>{s.heroText}</p>}
@@ -278,7 +280,7 @@ export default function AgentPage() {
             {s.extraSections.map((sec) => <SectionBlock key={sec.heading || sec.text} section={sec} />)}
             {s.process.length > 0 && (
               <p style={{ color: "var(--text-dim)" }}>
-                Process: {s.process.map((p) => p.tag).join(" → ")} (full text: <a href="/llms-full.txt">llms-full.txt</a>)
+                <span lang="en">Process:</span> {s.process.map((p) => p.tag).join(" → ")} <span lang="en">(full text: <a href="/llms-full.txt">llms-full.txt</a>)</span>
               </p>
             )}
           </article>
@@ -288,7 +290,7 @@ export default function AgentPage() {
       <section id="industries">
         <h2>Industries ({industries.length})</h2>
         {industries.map((i) => (
-          <article key={i.slug}>
+          <article key={i.slug} lang="sv">
             <h3><a href={i.url}>{i.title}</a></h3>
             {i.heroText && i.heroText !== i.description && <p>{i.heroText}</p>}
             {i.description && <p>{i.description}</p>}
@@ -298,7 +300,7 @@ export default function AgentPage() {
             )}
             {i.extraSections.map((sec) => <SectionBlock key={sec.heading || sec.text} section={sec} />)}
             {i.documentExamples.length > 0 && (
-              <p style={{ color: "var(--text-dim)" }}>Example documents: {i.documentExamples.join(", ")}</p>
+              <p style={{ color: "var(--text-dim)" }}><span lang="en">Example documents:</span> {i.documentExamples.join(", ")}</p>
             )}
             {i.faqs.map((f) => (
               <details key={f.question}>
@@ -313,12 +315,12 @@ export default function AgentPage() {
       <section id="pages">
         <h2>Landing Pages</h2>
         {pages.map((p) => (
-          <article key={p.slug}>
+          <article key={p.slug} lang="sv">
             <h3><a href={p.url}>{p.title}</a></h3>
             {p.description && <p>{p.description}</p>}
             {p.sections.map((sec) => <SectionBlock key={sec.heading || sec.text} section={sec} />)}
             {p.documentExamples.length > 0 && (
-              <p style={{ color: "var(--text-dim)" }}>Example documents: {p.documentExamples.join(", ")}</p>
+              <p style={{ color: "var(--text-dim)" }}><span lang="en">Example documents:</span> {p.documentExamples.join(", ")}</p>
             )}
             {p.faqs.map((f) => (
               <details key={f.question}>
@@ -333,17 +335,17 @@ export default function AgentPage() {
       <section id="cases">
         <h2>Client Cases</h2>
         {caseStudies.map((c) => (
-          <article key={c.slug}>
+          <article key={c.slug} lang="sv">
             <h3><a href={c.url}>{c.title}</a></h3>
             <dl>
-              <dt>Client</dt><dd>{c.client}</dd>
-              <dt>Industry</dt><dd>{c.industry}</dd>
-              <dt>Service</dt><dd>{c.servicesUsed}</dd>
+              <dt lang="en">Client</dt><dd>{c.client}</dd>
+              <dt lang="en">Industry</dt><dd>{c.industry}</dd>
+              <dt lang="en">Service</dt><dd>{c.servicesUsed}</dd>
             </dl>
             <p>{c.narrative}</p>
             {c.aboutClient && (
               <p style={{ color: "var(--text-dim)" }}>
-                <strong>About {c.client}:</strong> {c.aboutClient}
+                <strong><span lang="en">About</span> {c.client}:</strong> {c.aboutClient}
               </p>
             )}
             {c.extraSections.map((sec) => <SectionBlock key={sec.heading || sec.text} section={sec} />)}
@@ -360,7 +362,7 @@ export default function AgentPage() {
       <section id="videos">
         <h2>Videos ({videos.length})</h2>
         {videos.map((v) => (
-          <article key={v.slug}>
+          <article key={v.slug} lang="sv">
             <h3><a href={v.url}>{v.title}</a></h3>
             {v.description && <p>{v.description}</p>}
             {v.highlights.length > 0 && (
@@ -377,7 +379,7 @@ export default function AgentPage() {
               </p>
             )}
             {v.relatedPage && (
-              <p style={{ color: "var(--text-dim)" }}>Related page: <a href={v.relatedPage}>{v.relatedPage}</a></p>
+              <p style={{ color: "var(--text-dim)" }}><span lang="en">Related page:</span> <a href={v.relatedPage}>{v.relatedPage}</a></p>
             )}
           </article>
         ))}
@@ -387,14 +389,14 @@ export default function AgentPage() {
         <h2>Testimonials</h2>
         <h3>From clients ({testimonials.clients.length})</h3>
         {testimonials.clients.map((q) => (
-          <blockquote key={q.name + q.quote.slice(0, 20)}>
+          <blockquote key={q.name + q.quote.slice(0, 20)} lang="sv">
             <Paragraphs text={q.quote} />
             <footer>— {[q.name, q.role].filter(Boolean).join(", ")}</footer>
           </blockquote>
         ))}
         <h3>From freelance translators ({testimonials.translators.length})</h3>
         {testimonials.translators.map((q) => (
-          <blockquote key={q.name + q.quote.slice(0, 20)}>
+          <blockquote key={q.name + q.quote.slice(0, 20)} lang="sv">
             <Paragraphs text={q.quote} />
             <footer>— {[q.name, q.role].filter(Boolean).join(", ")}</footer>
           </blockquote>
@@ -407,7 +409,7 @@ export default function AgentPage() {
           {team.map((t) => (
             <div key={t.slug}>
               <dt>{t.name}</dt>
-              <dd>{t.position} — {t.bio}</dd>
+              <dd lang="sv">{t.position} — {t.bio}</dd>
             </div>
           ))}
         </dl>
@@ -417,7 +419,7 @@ export default function AgentPage() {
       <section id="faq">
         <h2>FAQ</h2>
         {generalFaqs.map((f) => (
-          <details key={f.question}>
+          <details key={f.question} lang="sv">
             <summary>{f.question}</summary>
             <p>{f.answer}</p>
           </details>

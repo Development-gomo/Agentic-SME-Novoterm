@@ -111,7 +111,9 @@ All assets are generated from `data/`, so each reflects the new content and the 
 | `next.config.mjs` | `turbopack.root` and `outputFileTracingRoot` pinned to this folder. Inside the repository, Next.js otherwise picks the repository root (it holds the November package's lockfile) as its workspace root — a "multiple lockfiles" warning locally, and bundling and file tracing anchored outside the app on Vercel. |
 | `scripts/test.mjs` | 5 new offline tests: the validator refuses a refresh without video highlights; list splitting for `<br>`, `<p>` and `<li>` lists and for an empty field. |
 | `app/agent/content.ts`, `app/agent/page.tsx`, `lib/agent/llms-full.ts`, `lib/agent/openapi-schemas.ts`, `app/openapi.json/route.ts` | Video type, renderers and schema for `highlights` and `callToAction`; philosophy and history rendered as separate paragraphs on `/agent`; API spec version 1.2.0. |
-| `DEPLOYMENT.md` | Version, folder location (Vercel Root Directory), refresh notes, rollback target. |
+| `DEPLOYMENT.md` | Version, folder location (Vercel Root Directory), refresh notes, rollback target; the three `/.well-known/` rewrites marked as live (checked 2026-12-16). |
+| `app/agent/page.tsx` | The page stays `lang="en"` (its headings, labels and instructions are English), and the Swedish content is now marked `lang="sv"`: each service, industry, landing page, case and video entry, the about texts, testimonials, team bios and the FAQ; the English labels inside them ("Client", "Related page:", "Example documents:" …) are marked `lang="en"`. Visible text unchanged. |
+| `public/robots.txt` | `Content-Signal: search=yes, ai-input=yes, ai-train=yes` in both user-agent groups, matching ai.txt and the main site. This file is served only on the app's own Vercel URL; www.novoterm.se serves the main site's robots.txt. |
 | `CHANGELOG.md` | This file. |
 
 ## Verification
@@ -130,6 +132,21 @@ All assets are generated from `data/`, so each reflects the new content and the 
 - After deploying, run `node scripts/verify-mcp.mjs https://www.novoterm.se` (or the staging URL) and confirm `/agent` shows the four dates.
 
 ---
+
+## External review (Codex) — what was done with each point
+
+The review was run on the **November package at the repository root** (v1.4.0: its figures — 47 tests, 134 markdown pages, "v1.3.0" in the changelog — are November's; this package has 52 tests, 136 markdown pages and v1.5.0). Each point was checked against this package and the live site on 2026-12-16:
+
+| Point | Finding | Action |
+|---|---|---|
+| Apply and verify the three main-site `/.well-known/` rewrites | **Already live:** `ard.json`, `api-catalog` (with its `application/linkset+json` type) and `mcp/server-card.json` all return 200 on www.novoterm.se, as do the site-wide `Link` header, the `Content-Signal` lines and `security.txt`. | None needed. |
+| Run `verify-mcp.mjs` against staging and production | Agreed. Run against **production** on 2026-12-16: all 75 checks pass (current November deployment, contact action off). This package has no staging URL yet. | Staging run remains a release step (DEPLOYMENT.md, section 4). |
+| Keep `CONTACT_TOOL_ENABLED` off until D1–D3 | Agreed — already the default and the documented policy. | None. Note the live contact form currently tells agents to use the tool ("Needs attention" 9). |
+| WordPress backend's SiteGround bot challenge | **No longer the case:** the REST API answers normally (this release was built from it). The contact endpoint itself is still unverified — that is check D1. | None in the package. |
+| Stale "v1.3.0" statements in CHANGELOG.md | Applies to the **November** changelog at the repository root, which is left unchanged by decision. This changelog has no such statements. | None. |
+| Root HTML language `en` although much content is Swedish | **Agreed in part:** switching the whole page to `sv` would mislabel its English structure; marking the Swedish parts is correct. | Done — see `app/agent/page.tsx` above. `/agent/mcp` is entirely English and stays `en`; JSON/markdown already send `Content-Language: sv`. |
+| Align the deployment URL's `robots.txt` with `Content-Signal` | **Agreed:** a Vercel production URL is public unless protected, and its robots.txt lacked the signals that ai.txt and the main site publish. | Done — see `public/robots.txt` above. |
+| Upstream broken links, redirects, stale WordPress fields, duplicate FAQ, author-card mismatch | These are on Novoterm's site/CMS, not in the package; listed under "Needs attention". The author-card mismatch and two broken links are already fixed on the live site. | None in the package. |
 
 ## Deployment checks (carried over — still open)
 

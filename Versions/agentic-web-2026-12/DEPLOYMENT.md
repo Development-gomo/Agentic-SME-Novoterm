@@ -33,7 +33,7 @@ Already in place (checked 2026-11-20 — unknown paths under these return this a
 | `/llms.txt`, `/llms-full.txt`, `/ai.txt`, `/api-catalog.json`, `/openapi.json` | |
 | `/mcp`, `/mcp/:path*` | This app rewrites `/mcp` to its internal `/mcp/mcp`. |
 
-**Added for v1.3.0/1.4.0** — in the main site repo (`novoterm_website`, `next.config.mjs`, `beforeFiles`, branch `feature/agentic-well-known-rewrites`), each to `https://novoterm-agent.vercel.app` + the same path:
+**Added for v1.3.0/1.4.0 — live (all three checked on www.novoterm.se on 2026-12-16: HTTP 200 with the right content types)** — in the main site repo (`novoterm_website`, `next.config.mjs`, `beforeFiles`, branch `feature/agentic-well-known-rewrites`), each to `https://novoterm-agent.vercel.app` + the same path:
 
 | Path | What it is |
 |---|---|
