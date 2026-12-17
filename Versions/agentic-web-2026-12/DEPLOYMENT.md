@@ -60,7 +60,7 @@ Also on the main site, released together with v1.4.0:
    ```
    It checks the MCP handshake, all tools and their read-only flags, real tool calls, error handling, origin policy and CORS, the 64 KB body limit, the schema document, the ARD manifest, the RFC 9727 catalog, the MCP server card and every markdown page. It never sends a contact inquiry.
 3. Check through the main domain that the three new `/.well-known/` rewrites are live (each should return JSON, not the main site's 404).
-4. Promote to **production** and run `node scripts/verify-mcp.mjs https://www.novoterm.se`.
+4. Promote to **production**, **purge the main site's Vercel cache** (www.novoterm.se project → Settings → Caches → Purge CDN cache) so no copy cached before this release remains, and run `node scripts/verify-mcp.mjs https://www.novoterm.se`. If the check "no response is compressed when the client asks for none" still fails after the purge, the main site's cache is ignoring this app's `Vary: Accept-Encoding`: add `Vary: Accept-Encoding` for the proxied paths in the main site's `headers()`, or stop caching them there.
 5. Open https://www.novoterm.se/agent and confirm the four dates (published 2026-07-28, crawled/updated/verified 2026-12-16).
 
 ## 5. Before enabling the contact action (D1–D3)

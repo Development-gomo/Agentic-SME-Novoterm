@@ -87,6 +87,9 @@ Full FAQ: [Frågor och svar](${abs("/fragor-svar")}) (and see [llms-full.txt](${
 - [Markdown version of every page](${abs("/agent/md/pages.md")}) (e.g. [Översättning](${abs("/agent/md/tjanster/oversattning.md")}))
 - [ARD manifest (Agentic Resource Discovery)](${abs("/.well-known/ard.json")})
 - [API catalog (RFC 9727)](${abs("/.well-known/api-catalog")})
+- [AI usage policy (ai.txt)](${abs("/ai.txt")}): indexing, retrieval, summarisation, citation and training allowed
+- [robots.txt](${abs("/robots.txt")}): all major AI crawlers allowed, with Content-Signal search=yes, ai-input=yes, ai-train=yes
+- [XML sitemap](${abs("/sitemap.xml")})
 
 ## Article Library (${articleGroup?.entries.length ?? 0} articles)
 

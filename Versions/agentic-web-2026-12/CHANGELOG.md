@@ -113,6 +113,9 @@ All assets are generated from `data/`, so each reflects the new content and the 
 | `app/agent/content.ts`, `app/agent/page.tsx`, `lib/agent/llms-full.ts`, `lib/agent/openapi-schemas.ts`, `app/openapi.json/route.ts` | Video type, renderers and schema for `highlights` and `callToAction`; philosophy and history rendered as separate paragraphs on `/agent`; API spec version 1.2.0. |
 | `DEPLOYMENT.md` | Version, folder location (Vercel Root Directory), refresh notes, rollback target; the three `/.well-known/` rewrites marked as live (checked 2026-12-16). |
 | `app/agent/page.tsx` | The page stays `lang="en"` (its headings, labels and instructions are English), and the Swedish content is now marked `lang="sv"`: each service, industry, landing page, case and video entry, the about texts, testimonials, team bios and the FAQ; the English labels inside them ("Client", "Related page:", "Example documents:" …) are marked `lang="en"`. Visible text unchanged. |
+| `next.config.mjs` (Vary) | **Fix for a live fault (found 2026-12-17):** every response now sends `Vary: Accept-Encoding` (the two HTML pages: Next.js's router values plus `Accept-Encoding`). On Vercel the CDN compresses, and this app's responses carried no such `Vary`, so the main site's cache in front of the rewrites kept whichever encoding it fetched first and served it to everyone. On 2026-12-17, 6 of 12 public files on www.novoterm.se came back gzip or Brotli to clients asking for no compression (`/llms.txt`, `/.well-known/ard.json`, `/.well-known/mcp/server-card.json`, `/mcp/tools`, `/agent/v1/index.json`, `/agent/md/pages.md`) — unreadable for any fetcher that does not decompress. The package's own deployment negotiates correctly; only the cached copies on the main site are wrong. |
+| `scripts/verify-mcp.mjs` | 2 new checks (77 in total): 12 public files fetched with `Accept-Encoding: identity` (plain path and a cache-busting query) must not be compressed, and responses must send `Vary: Accept-Encoding`. Against today's production (November package) the first check fails, as above. |
+| `lib/agent/llms-txt.ts` | "Machine-Readable Version" now also links `ai.txt`, `robots.txt` and the XML sitemap. They were listed in `ai.txt` and the API catalog but not in `llms.txt`, the file most agents read first. |
 | `public/robots.txt` | `Content-Signal: search=yes, ai-input=yes, ai-train=yes` in both user-agent groups, matching ai.txt and the main site. This file is served only on the app's own Vercel URL; www.novoterm.se serves the main site's robots.txt. |
 | `CHANGELOG.md` | This file. |
 
@@ -121,7 +124,7 @@ All assets are generated from `data/`, so each reflects the new content and the 
 - `npm audit --omit=dev` and `npm audit`: 0 vulnerabilities.
 - `tsc --noEmit` and `next build` (Next.js 16.4.6) pass.
 - `npm test`: all 52 offline checks pass (47 + 5 new).
-- `node scripts/verify-mcp.mjs http://localhost:<port>` passes in **both** modes: default (contact action off, 13 tools; 75 checks) and `CONTACT_TOOL_ENABLED=true` set at build and run time (14 tools, contact field limits, action advertised everywhere). Includes the ARD manifest, RFC 9727 catalog, server card version = `/mcp/health` (1.5.0), and 136/136 markdown pages with canonical links.
+- `node scripts/verify-mcp.mjs http://localhost:<port>` passes in **both** modes: default (contact action off, 13 tools; 77 checks) and `CONTACT_TOOL_ENABLED=true` set at build and run time (14 tools, contact field limits, action advertised everywhere). Includes the ARD manifest, RFC 9727 catalog, server card version = `/mcp/health` (1.5.0), and 136/136 markdown pages with canonical links.
 - All public endpoints return 200 locally: `/agent`, `/agent/mcp`, `/llms.txt`, `/llms-full.txt`, `/ai.txt`, `/openapi.json`, `/api-catalog.json`, the three `/.well-known/` files, `/mcp/tools`, `/mcp/health`, `/agent/v1/*`, `/agent/md/*`.
 - Text check: every sentence the package publishes for its 73 articles (2,966 sentences) was compared with the live pages' rendered text. All sentences of the 2 new and 8 edited articles are on the live pages. The 15 that do not match exactly are in unchanged older articles and come from known live-site differences: the run-together words on `vad-gör-en-språkgranskare`, links the package resolves (`/branscher/personalutveckling-och-hr`), and markdown link syntax.
 - All 73 article publication dates match the `datePublished` in the live pages' Article JSON-LD.
@@ -132,6 +135,14 @@ All assets are generated from `data/`, so each reflects the new content and the 
 - After deploying, run `node scripts/verify-mcp.mjs https://www.novoterm.se` (or the staging URL) and confirm `/agent` shows the four dates.
 
 ---
+
+## AI-platform check (2026-12-17)
+
+A comparison of what Claude, ChatGPT, Grok, Perplexity and Gemini reported finding showed Claude not mentioning `/agent` and ChatGPT and Gemini not mentioning `robots.txt` (the report itself notes a dash is "not mentioned", not a fault). Checked on the live site:
+
+- **Access:** `/agent`, `robots.txt` and `llms.txt` return 200 to the crawlers and fetchers of all five platforms (ClaudeBot, Claude-User, Claude-SearchBot, ChatGPT-User, GPTBot, OAI-SearchBot, Googlebot, Google-Extended, GoogleOther, Google-CloudVertexBot, PerplexityBot, Grok); nothing is blocked, and robots.txt allows all of them.
+- **Fault found:** compressed responses to clients that ask for none (see `next.config.mjs` above) — fixed in this package; takes effect when it is deployed and the main site's cache is refreshed.
+- **Discoverability:** `/agent` is linked 4 times each in llms.txt and ai.txt; robots.txt was not linked from llms.txt — now added.
 
 ## External review (Codex) — what was done with each point
 
