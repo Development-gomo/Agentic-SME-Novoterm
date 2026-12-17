@@ -37,8 +37,8 @@ import {
  * the package data, so it has no markdown version.
  */
 
-export const MD_BASE_PATH = "/agent/md";
-export const MD_INDEX_PATH = `${MD_BASE_PATH}/pages.md`;
+import { MD_BASE_PATH, MD_INDEX_PATH, mdPathFor, mdUrl, pagePath } from "@/lib/agent/md-paths";
+export { MD_BASE_PATH, MD_INDEX_PATH };
 
 export type MarkdownPage = {
   /** Path of the .md file, e.g. /agent/md/tjanster/oversattning.md (decoded). */
@@ -51,15 +51,10 @@ export type MarkdownPage = {
 };
 
 const join = (parts: string[]) => parts.filter(Boolean).join("\n\n");
-const pagePath = (url: string) => {
-  const p = new URL(url).pathname.replace(/\/$/, "");
-  return p.split("/").map((seg) => { try { return decodeURIComponent(seg); } catch { return seg; } }).join("/");
-};
-const mdUrl = (mdPath: string) => `${SITE_ORIGIN}${encodeURI(mdPath)}`;
 
 function page(group: string, title: string, url: string, body: string): MarkdownPage {
   const path = pagePath(url);
-  const mdPath = path === "" ? `${MD_BASE_PATH}/index.md` : `${MD_BASE_PATH}${path}.md`;
+  const mdPath = mdPathFor(path);
   const markdown = `${join([
     `# ${title}`,
     `> Markdown version of ${url} — Novoterm Translation. Last verified: ${LAST_MODIFIED}. All pages: ${mdUrl(MD_INDEX_PATH)}`,

@@ -731,10 +731,72 @@ async function buildContent() {
     }
   }
 
+  const crawlerAccess = await fetchCrawlerAccess();
+
   return {
     // CONTENT_SOURCE is set by scripts/public-pages-source.mjs when the backend API is unreachable.
     meta: { source: process.env.CONTENT_SOURCE || "novoterm.se WordPress REST API", crawledAt: new Date().toISOString().slice(0, 10) },
-    services, industries, caseStudies, team, faq, articles, about, pages, languages, videos, testimonials, contact,
+    services, industries, caseStudies, team, faq, articles, about, pages, languages, videos, testimonials, contact, crawlerAccess,
+  };
+}
+
+/**
+ * The live robots.txt of www.novoterm.se (served by the main site, not this
+ * app), parsed so llms.txt, llms-full.txt and /agent can state crawler access
+ * with the exact values the site publishes (Dec 2026). Each user-agent group
+ * keeps the comment heading above it, its Allow/Disallow rules and its
+ * Content-Signal; the AI group is the one whose heading mentions AI.
+ */
+async function fetchCrawlerAccess() {
+  const url = `${BASE}/robots.txt`;
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`Failed to fetch ${url}: ${res.status}`);
+  return parseRobotsTxt(await res.text(), url);
+}
+
+function parseRobotsTxt(text, url) {
+  const groups = [];
+  const sitemaps = [];
+  let heading = "";
+  let current = null;
+  let lastWasAgent = false;
+  for (const raw of text.split(/\r?\n/)) {
+    const line = raw.trim();
+    if (!line) continue;
+    if (line.startsWith("#")) {
+      // A comment directly before a group names it, e.g. "# AI search … crawlers".
+      if (!lastWasAgent) heading = line.replace(/^#+\s*/, "");
+      continue;
+    }
+    const m = line.match(/^([A-Za-z-]+)\s*:\s*(.*)$/);
+    if (!m) continue;
+    const key = m[1].toLowerCase();
+    const value = m[2].trim();
+    if (key === "user-agent") {
+      if (!lastWasAgent) {
+        current = { heading, userAgents: [], allow: [], disallow: [], contentSignal: "" };
+        groups.push(current);
+        heading = "";
+      }
+      current.userAgents.push(value);
+      lastWasAgent = true;
+      continue;
+    }
+    lastWasAgent = false;
+    if (key === "sitemap") sitemaps.push(value);
+    else if (current && key === "allow") current.allow.push(value);
+    else if (current && key === "disallow") current.disallow.push(value);
+    else if (current && key === "content-signal") current.contentSignal = value;
+  }
+  const aiGroup = groups.find((g) => /\bAI\b/.test(g.heading)) || null;
+  const contentSignals = [...new Set(groups.map((g) => g.contentSignal).filter(Boolean))];
+  return {
+    url,
+    aiCrawlers: aiGroup ? aiGroup.userAgents : [],
+    aiCrawlersAllowed: aiGroup ? aiGroup.allow.includes("/") : false,
+    contentSignal: contentSignals.length === 1 ? contentSignals[0] : contentSignals.join(" | "),
+    sitemaps,
+    groups,
   };
 }
 
@@ -904,6 +966,11 @@ function validateContent(content, previous, allowShrink) {
     if (!content.pages.some((p) => p.slug === slug)) problems.push(`landing page ${slug} missing (noindex, unpublished, or renamed?)`);
   }
   if (!content.contact?.email || !content.contact?.phone) problems.push("footer contact details missing");
+  // Dec 2026: crawler access is published from the live robots.txt.
+  const ca = content.crawlerAccess;
+  if (!ca?.aiCrawlers?.length) problems.push("robots.txt: no AI crawler group found (expected a group whose heading mentions AI)");
+  if (!ca?.contentSignal) problems.push("robots.txt: no Content-Signal found");
+  if (!ca?.sitemaps?.length) problems.push("robots.txt: no Sitemap line found");
 
   if (previous?.services && !allowShrink) {
     const before = contentMetrics({
@@ -1010,4 +1077,4 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   });
 }
 
-export { htmlToText, decodeEntities, validateContent, publishSnapshot, resolveRedirectedLinks, splitHtmlLines };
+export { htmlToText, decodeEntities, validateContent, publishSnapshot, resolveRedirectedLinks, splitHtmlLines, parseRobotsTxt };

@@ -61,6 +61,7 @@ MCP-Server:  ${abs("/mcp")}
 MCP-Tools:   ${abs("/mcp/tools")}
 MCP-Docs:    ${abs("/agent/mcp")}
 MCP-Card:    ${abs("/.well-known/mcp/server-card.json")}
+MCP-Discovery: ${abs("/.well-known/mcp.json")}
 ARD:         ${abs("/.well-known/ard.json")}
 API-Catalog-WellKnown: ${abs("/.well-known/api-catalog")}
 Markdown:    ${abs("/agent/md/pages.md")}
