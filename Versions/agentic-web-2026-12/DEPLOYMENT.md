@@ -1,4 +1,4 @@
-# Deployment — Novoterm Agentic Web (v1.5.0, December 2026)
+# Deployment — Novoterm Agentic Web (v1.6.0, December 2026)
 
 This package is a standalone Next.js app (Next.js 16, Node.js ≥ 20.9) deployed on Vercel. From December 2026 each release is a complete folder of its own in the repository: this one is `Versions/agentic-web-2026-12`. Deploy it by setting the Vercel project's **Root Directory** to that folder (or by copying the folder's contents to the deployment root); the November package at the repository root is kept unchanged for rollback. Visitors and agents reach it through rewrites on the main site, www.novoterm.se, which is a separate headless-WordPress + Next.js app. Nothing here changes the main site's own pages.
 
@@ -6,7 +6,7 @@ This package is a standalone Next.js app (Next.js 16, Node.js ≥ 20.9) deployed
 
 ```
 npm ci
-npm test                 # 52 offline checks, no network calls to Novoterm, never sends a contact inquiry
+npm test                 # 52 offline checks (verify-mcp.mjs: 85 checks), no network calls to Novoterm, never sends a contact inquiry
 npm run build
 npm start                # local: next start -p 3131
 ```
@@ -32,6 +32,8 @@ Already in place (checked 2026-11-20 — unknown paths under these return this a
 | `/agent` and `/agent/:path*` | Agent page, `/agent/v1/*` REST API, and the new **`/agent/md/*` markdown pages** — no change needed for these. |
 | `/llms.txt`, `/llms-full.txt`, `/ai.txt`, `/api-catalog.json`, `/openapi.json` | |
 | `/mcp`, `/mcp/:path*` | This app rewrites `/mcp` to its internal `/mcp/mcp`. |
+
+**Added for v1.6.0 — in the main site's branch `claude/agentic-10of10`, deploy with this release:** `/.well-known/mcp.json` → `https://novoterm-agent.vercel.app/.well-known/mcp.json` (mapped on its own like the three below), and `Vary: Accept-Encoding` on every forwarded path. Deploy this app first, then the main site, then purge the main site's CDN cache.
 
 **Added for v1.3.0/1.4.0 — live (all three checked on www.novoterm.se on 2026-12-16: HTTP 200 with the right content types)** — in the main site repo (`novoterm_website`, `next.config.mjs`, `beforeFiles`, branch `feature/agentic-well-known-rewrites`), each to `https://novoterm-agent.vercel.app` + the same path:
 
@@ -61,7 +63,7 @@ Also on the main site, released together with v1.4.0:
    It checks the MCP handshake, all tools and their read-only flags, real tool calls, error handling, origin policy and CORS, the 64 KB body limit, the schema document, the ARD manifest, the RFC 9727 catalog, the MCP server card and every markdown page. It never sends a contact inquiry.
 3. Check through the main domain that the three new `/.well-known/` rewrites are live (each should return JSON, not the main site's 404).
 4. Promote to **production**, **purge the main site's Vercel cache** (www.novoterm.se project → Settings → Caches → Purge CDN cache) so no copy cached before this release remains, and run `node scripts/verify-mcp.mjs https://www.novoterm.se`. If the check "no response is compressed when the client asks for none" still fails after the purge, the main site's cache is ignoring this app's `Vary: Accept-Encoding`: add `Vary: Accept-Encoding` for the proxied paths in the main site's `headers()`, or stop caching them there.
-5. Open https://www.novoterm.se/agent and confirm the four dates (published 2026-07-28, crawled/updated/verified 2026-12-16).
+5. Open https://www.novoterm.se/agent and confirm the four dates (published 2026-07-28, crawled/updated/verified 2026-12-17).
 
 ## 5. Before enabling the contact action (D1–D3)
 

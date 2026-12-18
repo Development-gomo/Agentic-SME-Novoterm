@@ -1,8 +1,8 @@
 {
   "meta": {
     "source": "novoterm.se WordPress REST API",
-    "crawledAt": "2026-12-16",
-    "generatedAt": "2026-12-16T09:19:33.704Z"
+    "crawledAt": "2026-12-17",
+    "generatedAt": "2026-12-17T09:46:31.837Z"
   },
   "services": [
     {
@@ -4661,5 +4661,113 @@
       "https://www.instagram.com/novotermtranslation/"
     ],
     "logo": "https://backend.novoterm.se/wp-content/uploads/2025/11/Novoterm_Logo.png"
+  },
+  "crawlerAccess": {
+    "url": "https://www.novoterm.se/robots.txt",
+    "aiCrawlers": [
+      "GPTBot",
+      "OAI-SearchBot",
+      "ChatGPT-User",
+      "ClaudeBot",
+      "Claude-SearchBot",
+      "Claude-User",
+      "Anthropic-ai",
+      "Google-Extended",
+      "PerplexityBot",
+      "Perplexity-User",
+      "CCBot",
+      "Bytespider",
+      "YouBot",
+      "Cohere-ai"
+    ],
+    "aiCrawlersAllowed": true,
+    "contentSignal": "search=yes, ai-input=yes, ai-train=yes",
+    "sitemaps": [
+      "https://www.novoterm.se/sitemap.xml"
+    ],
+    "groups": [
+      {
+        "heading": "AI search, retrieval, training and discovery crawlers",
+        "userAgents": [
+          "GPTBot",
+          "OAI-SearchBot",
+          "ChatGPT-User",
+          "ClaudeBot",
+          "Claude-SearchBot",
+          "Claude-User",
+          "Anthropic-ai",
+          "Google-Extended",
+          "PerplexityBot",
+          "Perplexity-User",
+          "CCBot",
+          "Bytespider",
+          "YouBot",
+          "Cohere-ai"
+        ],
+        "allow": [
+          "/",
+          "/wp-admin/admin-ajax.php"
+        ],
+        "disallow": [
+          "/wp-admin/",
+          "/*?s=",
+          "/*&s=",
+          "/*?post_type=",
+          "/*&post_type=",
+          "/feed/",
+          "/*/feed/"
+        ],
+        "contentSignal": "search=yes, ai-input=yes, ai-train=yes"
+      },
+      {
+        "heading": "Other commercial and data crawlers",
+        "userAgents": [
+          "DataForSeoBot",
+          "FacebookBot",
+          "AwarioRssBot",
+          "AwarioSmartBot",
+          "ImagesiftBot",
+          "Magpie-crawler",
+          "Omgili",
+          "Omgilibot",
+          "Peer39_crawler",
+          "Peer39_crawler/1.0"
+        ],
+        "allow": [
+          "/",
+          "/wp-admin/admin-ajax.php"
+        ],
+        "disallow": [
+          "/wp-admin/",
+          "/*?s=",
+          "/*&s=",
+          "/*?post_type=",
+          "/*&post_type=",
+          "/feed/",
+          "/*/feed/"
+        ],
+        "contentSignal": "search=yes, ai-input=yes, ai-train=yes"
+      },
+      {
+        "heading": "All other crawlers, including standard search engines",
+        "userAgents": [
+          "*"
+        ],
+        "allow": [
+          "/",
+          "/wp-admin/admin-ajax.php"
+        ],
+        "disallow": [
+          "/wp-admin/",
+          "/*?s=",
+          "/*&s=",
+          "/*?post_type=",
+          "/*&post_type=",
+          "/feed/",
+          "/*/feed/"
+        ],
+        "contentSignal": "search=yes, ai-input=yes, ai-train=yes"
+      }
+    ]
   }
 }

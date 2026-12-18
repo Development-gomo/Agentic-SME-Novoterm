@@ -1,5 +1,36 @@
 # Changelog — Novoterm Agentic Web, December 2026
 
+## v1.6.0 — 2026-12-17: fixes from the AI-platform "10/10" review
+
+Every point was checked against the live site first. All of them were still open on www.novoterm.se, so none was skipped. Changes are in **this package** and in the **main site** (`novoterm_website`, branch `claude/agentic-10of10`, version 0.1.2 → 0.1.3); both deploy together.
+
+| # | Point | Live before (checked 2026-12-17) | Change |
+|---|---|---|---|
+| 1 | robots.txt visibility | Not mentioned in llms.txt, llms-full.txt, /agent, ard.json, the homepage AI notice or the `ai-agent-instructions` meta tag | **Package:** the refresh reads the live robots.txt (`crawlerAccess` in the data: AI crawlers, other groups, Content-Signal, disallowed paths, sitemap). A "Crawler access (robots.txt)" section built only from those values is near the top of llms.txt and llms-full.txt (after the summary) and of /agent; ard.json has a robots.txt entry. llms.txt also lists robots.txt, ai.txt and the sitemap. **Main site:** the meta tag names robots.txt; the homepage AI notice gets a robots.txt sentence unless the WordPress text already has one. |
+| 2 | Address mismatch | Footer and /kontakta-oss: Tegnérgatan 16, 113 58. Organization JSON-LD on every page: Kungsholms Strand 133, 112 33. Deployed package (v1.4.0): Kungsholms Strand. | Confirmed with you: **Tegnérgatan 16, 113 58 Stockholm**. **Main site:** JSON-LD address changed, and Instagram added to `sameAs` (as in the footer). **Package:** already Tegnérgatan since v1.5.0 (read from the footer); goes live with this deployment. |
+| 3 | Homepage og:type / og:image | `og:type` "article" (from Yoast), no `og:image` | **Main site:** the homepage overrides Yoast: `og:type` "website"; `og:image` = the hero image from WordPress (1440×800, WebP, with its WordPress alt text), plus `og:image:width/height/type/alt` and `twitter:image`. It follows the hero when it is changed. |
+| 4 | Image alt text | 64 images: client logos `alt=""`; generic "Video thumbnail", "Why choose us left/right image", "social icon", "Footer Logo", "Logo" | **Main site:** WordPress alt text is now used wherever it exists; for images without one, descriptions written from the actual photos, client names on the logos ("Diamyd Medical logotyp" …), "Novoterm på LinkedIn/Facebook/Instagram", "Novoterm Translation" on every logo. The repeated half of the scrolling logo strip and decorative backgrounds, quote icons and placeholder avatars keep `alt=""` (the strip's repeat is also `aria-hidden`). New `lib/imageAlt.js`; 8 client names are from file names and marked for confirmation. |
+| 5 | FAQ answers in HTML | FAQ page: 10 questions in HTML, **0 answers** (rendered only when opened) | **Main site:** answers are always in the server-rendered HTML, `hidden` while collapsed, with `aria-expanded`/`aria-controls` — homepage/global and service-page FAQ components. Now 10/10, 6/6 and 10/10 answers in the HTML of the FAQ page, a service page and the homepage; open/close tested in a browser. |
+| 6 | Sitemap | 242 entries; `/en` twice (one with a made-up "now" date); unsubscribe and thank-you pages listed; 3 entries without lastmod; priority 0.8 on 238 entries | **Main site:** one entry per URL; unsubscribe and thank-you pages removed; `lastmod` only from real modification dates (the agent files use the package's verified date from `/agent/v1/index.json`); priorities by importance — home 1.0, contact and services 0.9, key pages and industries 0.8, cases 0.7, articles and listings 0.6, videos and /agent 0.5, AI text files 0.4, privacy policy and event registration 0.3. Local build: 237 entries, no duplicates, all with lastmod. |
+| 7 | MCP discovery | `/.well-known/mcp.json` returned 404 | **Package:** `/.well-known/mcp.json` — a small pointer document: server card URL, endpoint, transport, documentation, tool list, health. No settled standard exists for this path, so it only carries pointers. Linked from llms.txt, ai.txt (`MCP-Discovery`), both API catalogs and /agent. **Main site:** rewrite for the path (mapped on its own, like the other well-known files). |
+| 8 | llms-full.txt size | 636 KB live (661 KB in v1.5.0) | **Package:** 141 KB. Every page is still in it — services, industries and landing pages with their introduction, benefits/expertise, sections and the FAQ questions they answer; cases with narrative, results and quote; videos with highlights; every article with date, author and summary — and each entry links to its full-text markdown file. Testimonials, team, general FAQ and the about texts stay complete. The full detail is unchanged in `/agent/md/*.md` (136 files) and the MCP tools. |
+| 9 | English coverage | — | Plan only: `docs/plan-english-coverage.md`. |
+| 10 | Quote-request action | — | Plan only: `docs/plan-quote-request-tool.md`. |
+
+**Also in v1.6.0**
+
+- **Main site:** `Vary: Accept-Encoding` on every path forwarded to this app (the fallback named in DEPLOYMENT.md for the compression fault found on 2026-12-17), so the main site's cache keeps compressed and uncompressed copies apart even if it ignores the header from this app.
+- `/agent`: the Crawler access section reads as plain text (the Content-Signal value is one text node, not split by React).
+- `lib/agent/md-paths.ts`: the markdown URL helpers, shared by the markdown pages and llms-full.txt.
+- Version 1.5.0 → **1.6.0** (`package.json`, `package-lock.json`, `server.json`, MCP server). Content refreshed 2026-12-17 from the WordPress REST API and the live robots.txt: no content changes since 2026-12-16 apart from the new crawler-access data. All "last verified", `updatedAt`, `modified` and `lastVerified` dates are 2026-12-17.
+- `verify-mcp.mjs`: 6 new checks (85 in total) — the crawler section in llms.txt, llms-full.txt and /agent, its position in llms.txt, the robots.txt ARD entry, `/.well-known/mcp.json`, llms-full.txt under ~200 KB, and markdown links on its entries.
+
+**Please confirm before release** the client names that appear only in logo file names: Imagon, "Art & Ery" (`art_ery`), Pandox, "Region Östergötland" (`ostergotland`), Orrefors, Nordic Paper, Allbäck, Kosta Boda. Better still, enter the alt text in the WordPress media library — it then takes precedence everywhere.
+
+---
+
+## v1.5.0 — 2026-12-16
+
 | | |
 |---|---|
 | Version | **1.5.0** (was 1.4.0 in November 2026) |

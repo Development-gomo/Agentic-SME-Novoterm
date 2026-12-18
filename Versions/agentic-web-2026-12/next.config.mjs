@@ -36,6 +36,7 @@ const LINK_HEADER_PATHS = [
   "/mcp/health",
   "/.well-known/ard.json",
   "/.well-known/mcp/server-card.json",
+  "/.well-known/mcp.json",
 ];
 
 const nextConfig = {

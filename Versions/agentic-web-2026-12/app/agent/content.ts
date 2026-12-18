@@ -186,6 +186,19 @@ export const pages: LandingPage[] = novotermContent.pages as LandingPage[];
 export const languageList: string[] = novotermContent.languages;
 export const videos: Video[] = novotermContent.videos as Video[];
 
+/** One user-agent group of the live robots.txt, with the comment heading above it. */
+export type RobotsGroup = { heading: string; userAgents: string[]; allow: string[]; disallow: string[]; contentSignal: string };
+/** Crawler access as published in www.novoterm.se/robots.txt, read at each refresh. */
+export type CrawlerAccess = {
+  url: string;
+  aiCrawlers: string[];
+  aiCrawlersAllowed: boolean;
+  contentSignal: string;
+  sitemaps: string[];
+  groups: RobotsGroup[];
+};
+export const crawlerAccess: CrawlerAccess = novotermContent.crawlerAccess as CrawlerAccess;
+
 export type Testimonial = { quote: string; name: string; role: string };
 /** Site-wide quote carousels: client testimonials and freelance-translator testimonials. */
 export const testimonials: { clients: Testimonial[]; translators: Testimonial[] } = novotermContent.testimonials;
@@ -295,6 +308,8 @@ export const machineReadableSources: AgentLink[] = [
   { label: "MCP tool discovery", url: abs("/mcp/tools"), description: "Plain HTTP listing of every MCP tool and its JSON Schema." },
   { label: "MCP documentation", url: abs("/agent/mcp"), description: "How to connect to the MCP server: tools and parameters, example calls, rate limits, no authentication." },
   { label: "MCP server card", url: abs("/.well-known/mcp/server-card.json"), description: "MCP server card: name, version, transport and endpoint of the MCP server." },
+  { label: "MCP discovery (/.well-known/mcp.json)", url: abs("/.well-known/mcp.json"), description: "Pointer document for MCP clients: endpoint, transport, server card, documentation and tool list." },
+  { label: "robots.txt", url: abs("/robots.txt"), description: "Crawler access: allowed AI crawlers, content signals (search, AI input, AI training) and the sitemap — summarised in the Crawler access section of this page." },
   { label: "ARD manifest", url: abs("/.well-known/ard.json"), description: "Agentic Resource Discovery (ARD v0.91) manifest listing the MCP server, REST API, API catalog, llms.txt and this page." },
   { label: "API catalog (RFC 9727)", url: abs("/.well-known/api-catalog"), description: "Standard RFC 9727 linkset pointing to the API descriptions, documentation and status endpoints." },
   { label: "Markdown pages", url: abs("/agent/md/pages.md"), description: "Clean markdown version of every page on novoterm.se, one file per page." },

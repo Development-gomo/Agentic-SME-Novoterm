@@ -3,6 +3,7 @@ import { SITE_ORIGIN } from "@/config/site-origin";
 import { SITE_CONFIG } from "@/lib/json-ld/config";
 import { siteIndex } from "@/lib/agent/site-index";
 import { STYLE } from "@/lib/agent/page-style";
+import { crawlerAccessFacts, groupStatus } from "@/lib/agent/crawler-access";
 import {
   AGENT_URL,
   LAST_MODIFIED,
@@ -12,6 +13,7 @@ import {
   agentInstructions,
   caseStudies,
   contact,
+  crawlerAccess,
   generalFaqs,
   industries,
   languageList,
@@ -47,6 +49,48 @@ const ORG_ID = `${SITE_ORIGIN}/#organization`;
 /** Renders CMS text with its paragraph breaks ("\n\n") as separate <p> elements. */
 function Paragraphs({ text }: { text: string }) {
   return <>{text.split(/\n{2,}/).map((para, i) => <p key={i}>{para}</p>)}</>;
+}
+
+/** "Crawler access (robots.txt)": the live robots.txt values (see lib/agent/crawler-access.ts). */
+function CrawlerAccessSection() {
+  const { signals, otherGroups, disallow } = crawlerAccessFacts(crawlerAccess);
+  return (
+    <section id="crawler-access">
+      <h2>Crawler access (robots.txt)</h2>
+      <p>
+        From <a href={crawlerAccess.url}>robots.txt</a> (read <time dateTime={LAST_MODIFIED}>{LAST_MODIFIED}</time>):
+      </p>
+      <dl>
+        <dt>{crawlerAccess.aiCrawlersAllowed ? "AI crawlers allowed (Allow: /)" : "AI crawlers named"}</dt>
+        <dd>{crawlerAccess.aiCrawlers.join(", ")}</dd>
+        {otherGroups.map((g) => (
+          <div key={g.heading + g.userAgents.join()}>
+            <dt>{g.heading || "Other crawlers"}</dt>
+            <dd>
+              {groupStatus(g)} — {g.userAgents.includes("*") ? "every other crawler (User-agent: *)" : g.userAgents.join(", ")}
+            </dd>
+          </div>
+        ))}
+        <dt>Content signals</dt>
+        <dd>
+          <code>{`Content-Signal: ${crawlerAccess.contentSignal}`}</code>
+          {` — ${signals.map((x) => `${x.label} ${x.allowed ? "allowed" : "not allowed"}`).join("; ")}`}
+        </dd>
+        {disallow.length > 0 && (
+          <>
+            <dt>Not crawled</dt>
+            <dd>{disallow.join(", ")}</dd>
+          </>
+        )}
+        {crawlerAccess.sitemaps.map((u) => (
+          <div key={u}>
+            <dt>Sitemap</dt>
+            <dd><a href={u}>{u}</a></dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  );
 }
 
 function SectionBlock({ section }: { section: ContentSection }) {
@@ -194,13 +238,15 @@ export default function AgentPage() {
         <h2>Site Navigation Index</h2>
         <ul>
           {[
-            "llm-discovery", "agent-instructions", "overview", "about", "services",
+            "crawler-access", "llm-discovery", "agent-instructions", "overview", "about", "services",
             "industries", "pages", "cases", "videos", "testimonials", "team", "faq", "site-index",
           ].map((id) => (
             <li key={id}><a href={`#${id}`}>{id.replace(/-/g, " ")}</a></li>
           ))}
         </ul>
       </nav>
+
+      <CrawlerAccessSection />
 
       <section id="llm-discovery">
         <h2>LLM Discovery Files</h2>

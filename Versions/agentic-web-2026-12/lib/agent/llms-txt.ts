@@ -10,6 +10,7 @@ import {
 } from "@/app/agent/content";
 import { SITE_ORIGIN } from "@/config/site-origin";
 import { siteIndex } from "@/lib/agent/site-index";
+import { renderCrawlerAccessMarkdown } from "@/lib/agent/crawler-access";
 
 const abs = (path: string) => `${SITE_ORIGIN}${path}`;
 
@@ -54,6 +55,8 @@ Novoterm Translation was founded in ${organization.founded} and is based in ${or
 - Address: ${organization.address}
 - Contact: ${contact.email.address} | ${contact.phone.label} | [contact form](${contact.form.url})
 
+${renderCrawlerAccessMarkdown()}
+
 ## Services
 
 ${serviceLinks}
@@ -83,7 +86,7 @@ Full FAQ: [Frågor och svar](${abs("/fragor-svar")}) (and see [llms-full.txt](${
 - [Agent JSON API](${abs("/agent/v1/index.json")})
 - [OpenAPI spec](${abs("/openapi.json")})
 - [API catalog](${abs("/api-catalog.json")})
-- [MCP server](${abs("/mcp")}) ([documentation](${abs("/agent/mcp")}), [tool discovery](${abs("/mcp/tools")}), [server card](${abs("/.well-known/mcp/server-card.json")}))
+- [MCP server](${abs("/mcp")}) ([documentation](${abs("/agent/mcp")}), [tool discovery](${abs("/mcp/tools")}), [server card](${abs("/.well-known/mcp/server-card.json")}), [MCP discovery](${abs("/.well-known/mcp.json")}))
 - [Markdown version of every page](${abs("/agent/md/pages.md")}) (e.g. [Översättning](${abs("/agent/md/tjanster/oversattning.md")}))
 - [ARD manifest (Agentic Resource Discovery)](${abs("/.well-known/ard.json")})
 - [API catalog (RFC 9727)](${abs("/.well-known/api-catalog")})
