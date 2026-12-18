@@ -25,7 +25,7 @@ const json = (body) =>
 
 globalThis.fetch = async (input, init) => {
   const url = new URL(typeof input === "string" ? input : input.url);
-  // Video pages: serve the crawled page's JSON-LD, so all content comes from the same crawl.
+  // Video pages: serve the crawled page's JSON-LD and __NEXT_DATA__ block, so all content comes from the same crawl.
   if (url.hostname === "www.novoterm.se" && snapshot.videoPageLd?.[url.pathname.replace(/\/$/, "")]) {
     return new Response(`<html><head>${snapshot.videoPageLd[url.pathname.replace(/\/$/, "")]}</head></html>`, {
       status: 200,
@@ -46,7 +46,10 @@ globalThis.fetch = async (input, init) => {
     if (!items) throw new Error(`public-pages-source: no snapshot data for wp/v2/${coll[1]}`);
     if (Number(url.searchParams.get("page") || 1) > 1) return json([]);
     const slugs = url.searchParams.get("slug");
-    return json(slugs ? items.filter((i) => slugs.split(",").includes(i.slug)) : items);
+    // Same order as the REST API's default (newest first), so both sources
+    // produce identical data — not just the same items in another order.
+    const ordered = [...items].sort((a, b) => String(b.date ?? "").localeCompare(String(a.date ?? "")));
+    return json(slugs ? ordered.filter((i) => slugs.split(",").includes(i.slug)) : ordered);
   }
 
   throw new Error(`public-pages-source: unexpected backend request ${url.href}`);

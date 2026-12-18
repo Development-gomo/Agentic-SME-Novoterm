@@ -1,6 +1,12 @@
+# Served only on this app's own deployment URL; www.novoterm.se serves the
+# main site's robots.txt. Content Signals (https://contentsignals.org) match
+# ai.txt and the main site: search, AI answers (ai-input) and AI training
+# (ai-train) are all allowed. Applies to each user-agent group below.
+
 # *
 User-agent: *
 Allow: /
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 
 # AI crawlers - explicit allowlist
 User-agent: GPTBot
@@ -26,6 +32,7 @@ User-agent: cohere-ai
 User-agent: DuckAssistBot
 User-agent: MistralAI-User
 Allow: /
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 
 # AI discovery
 LLM-Readable: https://www.novoterm.se/agent/

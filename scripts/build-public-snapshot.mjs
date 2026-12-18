@@ -103,8 +103,13 @@ async function main() {
     // The generator reads each video's VideoObject JSON-LD from its public
     // page; keep those blocks so the run uses the crawled page, not a later
     // live fetch (the live pages intermittently lose the YouTube duration).
+    // Dec 2026: the page's __NEXT_DATA__ block is kept too — the generator
+    // reads the video's highlights list and call-to-action from it.
     if (pg.path.startsWith("/videor/")) {
-      videoPageLd[pg.path] = [...pg.html.matchAll(/<script type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>/g)].map((m) => m[0]).join("\n");
+      videoPageLd[pg.path] = [
+        ...pg.html.matchAll(/<script type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>/g),
+        ...pg.html.matchAll(/<script id="__NEXT_DATA__"[^>]*>[\s\S]*?<\/script>/g),
+      ].map((m) => m[0]).join("\n");
     }
   }
 

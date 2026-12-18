@@ -154,6 +154,45 @@ async function checkDiscoveryFiles(contactEnabled) {
   assert(apiJson.language === "sv-SE" && api.headers.get("content-language") === "sv", "/agent/v1 responses are marked Swedish (language field and Content-Language header)");
   const link = (await fetch(`${BASE_URL}/agent`)).headers.get("link") ?? "";
   assert(/rel="api-catalog"/.test(link) && /rel="service-desc"/.test(link), "/agent sends a Link header to the API catalog and OpenAPI description");
+
+  // Added in v1.5.0: a client that asks for no compression must get plain
+  // bytes. In Dec 2026 the main site's cache served https://www.novoterm.se/llms.txt
+  // gzip-compressed to every client (this app sent no Vary: Accept-Encoding).
+  // Each URL gets a unique query string so a shared cache cannot answer for
+  // another request; the plain path is checked as well, as clients fetch it.
+  const plainPaths = [
+    "/llms.txt", "/llms-full.txt", "/ai.txt", "/agent", "/agent/mcp", "/openapi.json", "/api-catalog.json",
+    "/.well-known/ard.json", "/.well-known/mcp/server-card.json", "/.well-known/mcp.json", "/mcp/tools", "/agent/v1/index.json", "/agent/md/pages.md",
+  ];
+  const compressed = [];
+  for (const p of plainPaths) {
+    for (const url of [`${BASE_URL}${p}`, `${BASE_URL}${p}?verify=${Date.now()}`]) {
+      const r = await fetch(url, { headers: { "accept-encoding": "identity" } });
+      await r.arrayBuffer();
+      if (r.headers.get("content-encoding")) compressed.push(`${url.replace(BASE_URL, "")} (${r.headers.get("content-encoding")})`);
+    }
+  }
+  assert(compressed.length === 0, `no response is compressed when the client asks for none (Accept-Encoding: identity; ${plainPaths.length} files)${compressed.length ? ` — compressed anyway: ${compressed.join(", ")}` : ""}`);
+  const vary = (await fetch(`${BASE_URL}/llms.txt?verify=vary`)).headers.get("vary") ?? "";
+  assert(/accept-encoding/i.test(vary), `text and JSON responses send Vary: Accept-Encoding (got: ${vary || "none"})`);
+
+  // Added in v1.6.0: crawler access, MCP discovery document, llms-full.txt size.
+  const llms = await (await fetch(`${BASE_URL}/llms.txt`)).text();
+  const full = await (await fetch(`${BASE_URL}/llms-full.txt`)).text();
+  const agentHtml = await (await fetch(`${BASE_URL}/agent`)).text();
+  const hasCrawler = (t) => /Crawler access \(robots\.txt\)/.test(t) && /Content-Signal: search=/.test(t) && /sitemap\.xml/.test(t);
+  assert(hasCrawler(llms) && hasCrawler(full) && hasCrawler(agentHtml), "llms.txt, llms-full.txt and /agent carry the Crawler access (robots.txt) section");
+  assert(llms.indexOf("Crawler access") < llms.indexOf("## Services"), "the Crawler access section comes before the services in llms.txt");
+  const ardDoc = await (await fetch(`${BASE_URL}/.well-known/ard.json`)).json();
+  assert(ardDoc.entries.some((e) => /robots\.txt$/.test(e.url)), "ard.json has a robots.txt entry");
+  const mcpDisc = await fetch(`${BASE_URL}/.well-known/mcp.json`);
+  const mcpDiscJson = mcpDisc.status === 200 ? await mcpDisc.json() : {};
+  assert(/\/\.well-known\/mcp\/server-card\.json$/.test(mcpDiscJson.serverCard ?? "") && mcpDiscJson.servers?.[0]?.url?.endsWith("/mcp"), "/.well-known/mcp.json points to the server card and the MCP endpoint");
+  const fullBytes = new TextEncoder().encode(full).length;
+  assert(fullBytes <= 210_000, `llms-full.txt stays under ~200 KB (${Math.round(fullBytes / 1024)} KB)`);
+  const entries = full.split(/\n### /).length - 1;
+  const mdLinks = (full.match(/Full text: \[markdown\]\(https:\/\/www\.novoterm\.se\/agent\/md\//g) || []).length;
+  assert(entries > 100 && mdLinks >= entries - 30, `llms-full.txt links its page entries to their markdown files (${mdLinks} links, ${entries} entries)`);
 }
 
 async function main() {

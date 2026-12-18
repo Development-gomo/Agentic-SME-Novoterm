@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generatedAt": "2026-11-20T07:50:24.407Z"
+    "generatedAt": "2026-12-17T09:46:31.837Z"
   },
   "siteIndex": [
     {
@@ -52,20 +52,16 @@
       "title": "Services",
       "entries": [
         {
-          "name": "AI-översättning",
-          "url": "https://www.novoterm.se/tjanster/ai-oversattning"
+          "name": "Andra texttyper",
+          "url": "https://www.novoterm.se/tjanster/texttyper"
         },
         {
-          "name": "Korrekturläsning",
-          "url": "https://www.novoterm.se/tjanster/korrekturlasning"
+          "name": "Pressmeddelanden",
+          "url": "https://www.novoterm.se/tjanster/oversattning-pressmeddelanden"
         },
         {
-          "name": "Översättning",
-          "url": "https://www.novoterm.se/tjanster/oversattning"
-        },
-        {
-          "name": "Årsredovisning",
-          "url": "https://www.novoterm.se/tjanster/oversattning-arsredovisning"
+          "name": "Policyer & Uppförandekoder",
+          "url": "https://www.novoterm.se/tjanster/oversattning-policyer-uppforandekoder"
         },
         {
           "name": "Hållbarhetsrapporter",
@@ -80,24 +76,8 @@
           "url": "https://www.novoterm.se/tjanster/oversattning-kvartalsrapporter"
         },
         {
-          "name": "Policyer & Uppförandekoder",
-          "url": "https://www.novoterm.se/tjanster/oversattning-policyer-uppforandekoder"
-        },
-        {
-          "name": "Pressmeddelanden",
-          "url": "https://www.novoterm.se/tjanster/oversattning-pressmeddelanden"
-        },
-        {
-          "name": "Premiumöversättning",
-          "url": "https://www.novoterm.se/tjanster/premiumoversattning"
-        },
-        {
-          "name": "Språkgranskning",
-          "url": "https://www.novoterm.se/tjanster/sprakgranskning"
-        },
-        {
-          "name": "Språktjänster",
-          "url": "https://www.novoterm.se/tjanster/spraktjanster"
+          "name": "Årsredovisning",
+          "url": "https://www.novoterm.se/tjanster/oversattning-arsredovisning"
         },
         {
           "name": "Textbearbetning",
@@ -108,8 +88,28 @@
           "url": "https://www.novoterm.se/tjanster/textgranskning"
         },
         {
-          "name": "Andra texttyper",
-          "url": "https://www.novoterm.se/tjanster/texttyper"
+          "name": "Korrekturläsning",
+          "url": "https://www.novoterm.se/tjanster/korrekturlasning"
+        },
+        {
+          "name": "Språkgranskning",
+          "url": "https://www.novoterm.se/tjanster/sprakgranskning"
+        },
+        {
+          "name": "AI-översättning",
+          "url": "https://www.novoterm.se/tjanster/ai-oversattning"
+        },
+        {
+          "name": "Premiumöversättning",
+          "url": "https://www.novoterm.se/tjanster/premiumoversattning"
+        },
+        {
+          "name": "Språktjänster",
+          "url": "https://www.novoterm.se/tjanster/spraktjanster"
+        },
+        {
+          "name": "Översättning",
+          "url": "https://www.novoterm.se/tjanster/oversattning"
         }
       ]
     },
@@ -117,36 +117,52 @@
       "title": "Industries",
       "entries": [
         {
-          "name": "Bygg och konstruktion",
-          "url": "https://www.novoterm.se/branscher/bygg-och-konstruktion"
+          "name": "Våra huvudområden",
+          "url": "https://www.novoterm.se/branscher/vara-huvudomraden"
         },
         {
           "name": "Energisektorn",
           "url": "https://www.novoterm.se/branscher/energisektorn"
         },
         {
-          "name": "Finansiell översättning",
-          "url": "https://www.novoterm.se/branscher/finansiell-oversattning"
+          "name": "Bygg och konstruktion",
+          "url": "https://www.novoterm.se/branscher/bygg-och-konstruktion"
         },
         {
-          "name": "Försvarsbranschen",
-          "url": "https://www.novoterm.se/branscher/forsvarsbranschen"
+          "name": "Utbildning och ledarskap",
+          "url": "https://www.novoterm.se/branscher/utbildning-och-ledarskap"
         },
         {
-          "name": "Fysisk och digital säkerhet",
-          "url": "https://www.novoterm.se/branscher/fysisk-och-digital-sakerhet"
+          "name": "Mode, design och konst",
+          "url": "https://www.novoterm.se/branscher/mode-design-och-konst"
+        },
+        {
+          "name": "Marknadsföring och PR",
+          "url": "https://www.novoterm.se/branscher/marknadsforings-och-pr"
+        },
+        {
+          "name": "Personalutveckling och HR",
+          "url": "https://www.novoterm.se/branscher/personalutveckling-och-hr"
         },
         {
           "name": "Hållbarhet",
           "url": "https://www.novoterm.se/branscher/hallbarhet"
         },
         {
+          "name": "Fysisk och digital säkerhet",
+          "url": "https://www.novoterm.se/branscher/fysisk-och-digital-sakerhet"
+        },
+        {
+          "name": "Försvarsbranschen",
+          "url": "https://www.novoterm.se/branscher/forsvarsbranschen"
+        },
+        {
           "name": "IT-översättning",
           "url": "https://www.novoterm.se/branscher/it-oversattning"
         },
         {
-          "name": "Marknadsföring och PR",
-          "url": "https://www.novoterm.se/branscher/marknadsforings-och-pr"
+          "name": "Teknisk översättning",
+          "url": "https://www.novoterm.se/branscher/teknisk-oversattning"
         },
         {
           "name": "Juridisk översättning",
@@ -157,24 +173,8 @@
           "url": "https://www.novoterm.se/branscher/medicinsk-oversattning"
         },
         {
-          "name": "Mode, design och konst",
-          "url": "https://www.novoterm.se/branscher/mode-design-och-konst"
-        },
-        {
-          "name": "Teknisk översättning",
-          "url": "https://www.novoterm.se/branscher/teknisk-oversattning"
-        },
-        {
-          "name": "Personalutveckling och HR",
-          "url": "https://www.novoterm.se/branscher/personalutveckling-och-hr"
-        },
-        {
-          "name": "Utbildning och ledarskap",
-          "url": "https://www.novoterm.se/branscher/utbildning-och-ledarskap"
-        },
-        {
-          "name": "Våra huvudområden",
-          "url": "https://www.novoterm.se/branscher/vara-huvudomraden"
+          "name": "Finansiell översättning",
+          "url": "https://www.novoterm.se/branscher/finansiell-oversattning"
         }
       ]
     },
@@ -182,28 +182,28 @@
       "title": "Client Cases",
       "entries": [
         {
+          "name": "True Stories – Valles värld",
+          "url": "https://www.novoterm.se/kundcase/true-stories-valles-varld"
+        },
+        {
           "name": "E-handel – mode och design",
           "url": "https://www.novoterm.se/kundcase/e-handel-mode-design"
-        },
-        {
-          "name": "Julius Production",
-          "url": "https://www.novoterm.se/kundcase/julius-production"
-        },
-        {
-          "name": "Moderna Museet",
-          "url": "https://www.novoterm.se/kundcase/moderna-museet"
         },
         {
           "name": "Naturvårdsverket",
           "url": "https://www.novoterm.se/kundcase/naturvardsverket"
         },
         {
+          "name": "Julius Production",
+          "url": "https://www.novoterm.se/kundcase/julius-production"
+        },
+        {
           "name": "True Stories",
           "url": "https://www.novoterm.se/kundcase/true-stories"
         },
         {
-          "name": "True Stories – Valles värld",
-          "url": "https://www.novoterm.se/kundcase/true-stories-valles-varld"
+          "name": "Moderna Museet",
+          "url": "https://www.novoterm.se/kundcase/moderna-museet"
         }
       ]
     },
@@ -269,6 +269,10 @@
         {
           "name": "En guide till språkgranskning: Vad är skillnaden mellan korrekturläsning och textbearbetning?",
           "url": "https://www.novoterm.se/artiklar/en-guide-till-sprakgranskning"
+        },
+        {
+          "name": "Ett globalt översättningsprojekt med människan i centrum",
+          "url": "https://www.novoterm.se/artiklar/ett-globalt-oversattningsprojekt-med-manniskan-i-centrum"
         },
         {
           "name": "Fem anledningar att jobba som översättare",
@@ -341,6 +345,10 @@
         {
           "name": "Novoterm 30 år – Björn om duvor, gruvor och översättningsteknik",
           "url": "https://www.novoterm.se/artiklar/novoterm-30-ar-bjorn-om-duvor-gruvor-och-oversattningsteknik"
+        },
+        {
+          "name": "Novoterm 30 år – Diane om ord, människor och en bransch i förändring",
+          "url": "https://www.novoterm.se/artiklar/diane-om-ord-manniskor-och-en-bransch-i-forandring"
         },
         {
           "name": "Novoterm fyller jämnt – 30 år av språkglädje och utveckling",
