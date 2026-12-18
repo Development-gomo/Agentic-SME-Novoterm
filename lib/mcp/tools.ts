@@ -23,7 +23,7 @@ import { errorContent, jsonContent, type McpTool } from "./types";
 
 /** Identity advertised over the MCP protocol and on /mcp/health. */
 export const MCP_SERVER_NAME = "novoterm";
-export const MCP_SERVER_VERSION = "1.4.0";
+export const MCP_SERVER_VERSION = "1.6.0";
 
 /** Base URL of the REST API the MCP tools mirror. */
 export const MCP_API_BASE = `${SITE_ORIGIN}/agent/v1`;
@@ -144,7 +144,7 @@ const listCaseStudies: McpTool = {
   name: "list_case_studies",
   title: "List Case Studies",
   description:
-    "Returns Novoterm's client case studies (Naturvårdsverket, Julius Production, Moderna Museet, True Stories/Viking Line), each with the client, industry, services used, and a short introduction.",
+    "Returns Novoterm's client case studies (Naturvårdsverket, Julius Production, Moderna Museet, True Stories — two cases, incl. Valles värld for SkiStar — and a global e-commerce, lifestyle and design company), each with the client, industry, services used, and a short introduction.",
   inputSchema: {},
   annotations: readOnly,
   handler: () =>

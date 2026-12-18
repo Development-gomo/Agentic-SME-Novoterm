@@ -21,6 +21,8 @@ import {
   type Video,
 } from "@/app/agent/content";
 import { SITE_ORIGIN } from "@/config/site-origin";
+import { MD_INDEX_PATH, markdownUrlForPage, mdUrl } from "@/lib/agent/md-paths";
+import { renderCrawlerAccessMarkdown } from "@/lib/agent/crawler-access";
 
 const abs = (path: string) => `${SITE_ORIGIN}${path}`;
 
@@ -106,7 +108,13 @@ export function renderCaseStudyBody(c: CaseStudy): string {
 }
 
 export function renderVideoBody(v: Video): string {
-  return join([v.description, v.relatedPage ? `Related page: ${v.relatedPage}` : "", `Source: ${v.url}`]);
+  return join([
+    v.description,
+    v.highlights.length ? `**Höjdpunkter**\n${v.highlights.map((h) => `- ${h}`).join("\n")}` : "",
+    v.callToAction ? join([`**${v.callToAction.title}**`, v.callToAction.text]) : "",
+    v.relatedPage ? `Related page: ${v.relatedPage}` : "",
+    `Source: ${v.url}`,
+  ]);
 }
 
 export function renderArticleBody(a: Article): string {
@@ -121,24 +129,105 @@ export function renderArticleBody(a: Article): string {
 
 const withTitle = (title: string, body: string) => join([`### ${title}`, body]);
 
+/*
+ * llms-full.txt summaries (Dec 2026). The file used to inline every page in
+ * full (660 KB, three quarters of it the article library). It now gives a
+ * complete summary of every page and links each one to its full-text
+ * markdown file, keeping the file under ~200 KB; the full detail stays in
+ * /agent/md/*.md (the render*Body functions above) and the MCP tools.
+ */
+
+/** Shorten to at most `max` characters, ending at a sentence where possible. */
+function clip(text: string, max: number): string {
+  const t = (text || "").replace(/\s+/g, " ").trim();
+  if (t.length <= max) return t;
+  const cut = t.slice(0, max);
+  const end = Math.max(cut.lastIndexOf(". "), cut.lastIndexOf("! "), cut.lastIndexOf("? "));
+  return end > max * 0.5 ? cut.slice(0, end + 1) : `${cut.replace(/\s+\S*$/, "")} …`;
+}
+
+const fullText = (url: string) => `Full text: [markdown](${markdownUrlForPage(url)}) · Page: ${url}`;
+const questions = (list: { question: string }[]) =>
+  list.length ? `**Questions answered (${list.length}):** ${list.map((f) => f.question).join(" · ")}` : "";
+
+function summarizeService(s: Service): string {
+  return join([
+    s.heading ? `> ${s.heading}` : "",
+    clip(s.description || s.heroText, 900),
+    s.benefits.length ? `**Benefits:** ${s.benefits.map((b) => b.title).join(" · ")}` : "",
+    s.process.length ? `**Process:** ${s.process.map((p) => p.tag).join(" → ")}` : "",
+    s.extraSections.length ? `**Also on the page:** ${s.extraSections.map((x) => x.heading).filter(Boolean).join(" · ")}` : "",
+    questions(s.faqs),
+    fullText(s.url),
+  ]);
+}
+
+function summarizeIndustry(i: Industry): string {
+  return join([
+    clip(i.description || i.heroText, 900),
+    i.expertise.length ? `**Expertise:** ${i.expertise.map((e) => e.title).join(" · ")}` : "",
+    i.documentExamples.length ? `**Example documents:** ${i.documentExamples.join(", ")}` : "",
+    questions(i.faqs),
+    fullText(i.url),
+  ]);
+}
+
+function summarizeLandingPage(p: LandingPage): string {
+  return join([
+    clip(p.description, 900),
+    p.sections.length ? `**Sections:** ${p.sections.map((x) => x.heading).filter(Boolean).join(" · ")}` : "",
+    p.documentExamples.length ? `**Example documents:** ${p.documentExamples.join(", ")}` : "",
+    questions(p.faqs),
+    fullText(p.url),
+  ]);
+}
+
+function summarizeCaseStudy(c: CaseStudy): string {
+  return join([
+    `Client: ${c.client} | Industry: ${c.industry} | Service: ${c.servicesUsed}`,
+    c.heroSubheading ? `> ${c.heroSubheading}` : "",
+    clip(c.narrative, 700),
+    c.results.text ? `**${c.results.heading || "Results"}:** ${clip(c.results.text, 500)}` : "",
+    c.testimonial ? `**From the client:** "${clip(c.testimonial.quote, 300)}" — ${c.testimonial.author}, ${c.testimonial.role}` : "",
+    fullText(c.url),
+  ]);
+}
+
+function summarizeVideo(v: Video): string {
+  return join([
+    clip(v.description, 500),
+    v.highlights.length ? `**Höjdpunkter:** ${v.highlights.join(" · ")}` : "",
+    v.relatedPage ? `Related page: ${v.relatedPage}` : "",
+    fullText(v.url),
+  ]);
+}
+
+function summarizeArticle(a: Article): string {
+  return join([
+    `Published: ${a.publishedAt.slice(0, 10)}${a.author ? ` | Author: ${a.author.name}` : ""}`,
+    clip(a.summary || a.excerpt || a.content, 400),
+    fullText(a.url),
+  ]);
+}
+
 function buildServicesSection(): string {
-  return ["## Services", ...services.map((s) => withTitle(s.title, renderServiceBody(s)))].join("\n\n");
+  return ["## Services", ...services.map((s) => withTitle(s.title, summarizeService(s)))].join("\n\n");
 }
 
 function buildIndustriesSection(): string {
-  return ["## Industries", ...industries.map((i) => withTitle(i.title, renderIndustryBody(i)))].join("\n\n");
+  return ["## Industries", ...industries.map((i) => withTitle(i.title, summarizeIndustry(i)))].join("\n\n");
 }
 
 function buildPagesSection(): string {
-  return ["## Landing pages", ...pages.map((p) => withTitle(p.title, renderLandingPageBody(p)))].join("\n\n");
+  return ["## Landing pages", ...pages.map((p) => withTitle(p.title, summarizeLandingPage(p)))].join("\n\n");
 }
 
 function buildCaseStudiesSection(): string {
-  return ["## Client case studies", ...caseStudies.map((c) => withTitle(c.title, renderCaseStudyBody(c)))].join("\n\n");
+  return ["## Client case studies", ...caseStudies.map((c) => withTitle(c.title, summarizeCaseStudy(c)))].join("\n\n");
 }
 
 function buildVideosSection(): string {
-  return ["## Videos", ...videos.map((v) => withTitle(v.title, renderVideoBody(v)))].join("\n\n");
+  return ["## Videos", ...videos.map((v) => withTitle(v.title, summarizeVideo(v)))].join("\n\n");
 }
 
 export function renderQuote(q: Testimonial): string {
@@ -177,22 +266,17 @@ function buildAboutSection(): string {
   return ["## About Novoterm", ...parts].join("\n\n");
 }
 
-/**
- * Every article, in full. Unlike a general-purpose company blog, every
- * article here is on-topic for Novoterm's domain (translation, AI
- * translation, proofreading, industry-specific translation advice), so this
- * inlines the complete library rather than excerpting it — this is exactly
- * the long-tail-question content an AI agent gets asked to answer.
- */
+/** Every article: date, author, summary and a link to its full text. */
 function buildArticlesSection(): string {
-  return ["## Article library", ...articles.map((a) => withTitle(a.title, renderArticleBody(a)))].join("\n\n");
+  return ["## Article library", ...articles.map((a) => withTitle(a.title, summarizeArticle(a)))].join("\n\n");
 }
 
 export function buildLlmsFullText(): string {
   const sections = [
     "# Novoterm — Full Content for AI",
     `> ${organization.tagline}. ${organization.lead}`,
-    `This file inlines the full content of every Novoterm service, industry, landing page, case study, video, testimonial, team bio, FAQ, and article, so AI systems can ingest everything in a single request. It is the full-content companion to ${abs("/llms.txt")}. Last verified: ${LAST_MODIFIED}.`,
+    `This file summarises every Novoterm page — services, industries, landing pages, case studies, videos and articles — in one request, with the complete testimonials, team bios and general FAQ. Each entry links to the full text of its page as markdown (all pages: ${mdUrl(MD_INDEX_PATH)}); the same content is available as structured data from the MCP server (${abs("/mcp")}, tools: ${abs("/mcp/tools")}) and the JSON API (${abs("/agent/v1/index.json")}). It is the companion to ${abs("/llms.txt")}. Last verified: ${LAST_MODIFIED}.`,
+    renderCrawlerAccessMarkdown(),
     buildAboutSection(),
     buildServicesSection(),
     buildIndustriesSection(),

@@ -21,6 +21,9 @@
  * the WordPress objects embedded in the public pages instead (see
  * scripts/build-public-snapshot.mjs and scripts/public-pages-source.mjs).
  * Once the backend is reachable again, the normal command below applies.
+ * December 2026: the backend answered normally again, so that refresh used
+ * the WordPress REST API directly (Node needs NODE_USE_ENV_PROXY=1 when the
+ * build machine reaches the internet through an HTTPS proxy).
  *
  * Run: node scripts/refresh-content.mjs
  * Bumps `meta.crawledAt` to today, which becomes LAST_MODIFIED throughout the
@@ -66,15 +69,26 @@ async function fetchVideos() {
   for (const v of raw) {
     const url = `${BASE}/videor/${v.slug}`;
     let ld = null;
+    let pageVideo = null;
     let res;
     // The site occasionally regenerates a video page without the YouTube
     // duration (seen Nov 2026: 7 of 18 pages for a while), so a page whose
     // VideoObject is incomplete is fetched again before giving up.
     for (let attempt = 1; attempt <= 3; attempt++) {
       ld = null;
+      pageVideo = null;
       res = await fetch(url);
       if (res.ok) {
         const html = await res.text();
+        // The page's own video record (__NEXT_DATA__) also holds the
+        // "Höjdpunkter" list and the call-to-action block shown under the
+        // description — visible page text that the VideoObject lacks.
+        const nd = html.match(/<script id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/);
+        try {
+          pageVideo = nd ? JSON.parse(nd[1])?.props?.pageProps?.video || null : null;
+        } catch {
+          pageVideo = null;
+        }
         for (const m of html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) {
           try {
             const data = JSON.parse(m[1]);
@@ -101,9 +115,24 @@ async function fetchVideos() {
       duration: ld?.duration || "",
       uploadDate: ld?.uploadDate || "",
       relatedPage: typeof first(action?.target) === "string" ? first(action.target) : "",
+      highlights: splitHtmlLines(pageVideo?.highlights_html),
+      callToAction: pageVideo?.cta_title
+        ? { title: htmlToText(pageVideo.cta_title), text: htmlToText(pageVideo.cta_description_html || pageVideo.cta_description || "") }
+        : null,
     });
   }
   return videos.sort((a, b) => a.title.localeCompare(b.title, "sv"));
+}
+
+/** One text line per <br>, <p> or <li> in a small HTML fragment (e.g. a video's highlights list). */
+function splitHtmlLines(html) {
+  if (!html) return [];
+  return html
+    .split(/<br\s*\/?>|<\/p>|<\/li>/i)
+    // Drop list wrappers first: htmlToText renders <li> as "- …", which would
+    // be doubled when the line is shown as a list item again.
+    .map((part) => htmlToText(part.replace(/<\/?(ul|ol|li)\b[^>]*>/gi, "")))
+    .filter(Boolean);
 }
 
 /**
@@ -339,8 +368,14 @@ async function buildContent() {
         extraSections.push({
           heading: htmlToLine(sec.heading),
           text: htmlToText(sec.description),
+          // Each card's bullet list (service_highlights) is appended as in
+          // readSection() — it was dropped here before Dec 2026.
           items: (sec.service_slide || [])
-            .map((c) => ({ title: cleanTitle(c.heading || ""), content: htmlToText(c.description_text || "") }))
+            .map((c) => {
+              const highlights = (c.service_highlights || []).map((h) => cleanTitle(h.highlight_text || "")).filter(Boolean);
+              const text = htmlToText(c.description_text || "");
+              return { title: cleanTitle(c.heading || ""), content: [text, highlights.length ? `(${highlights.join(", ")})` : ""].filter(Boolean).join(" ") };
+            })
             .filter((i) => i.title || i.content),
         });
       }
@@ -458,7 +493,11 @@ async function buildContent() {
     };
   });
 
-  const caseStudies = casesRaw.map((cs) => {
+  // Dec 2026: two client cases were published in WordPress as noindex,
+  // nofollow (not in the sitemap); the case list was not filtered, so they
+  // would have been published here. Cases now follow the same rule as the
+  // other content types.
+  const caseStudies = casesRaw.filter((cs) => !isNoindex(cs)).map((cs) => {
     const sections = cs.acf?.sections || [];
     let heroHeading = "", heroSubheading = "", client = "", industry = "", servicesUsed = "";
     let introHeading = "", narrative = "", aboutClient = "";
@@ -593,12 +632,29 @@ async function buildContent() {
     if (sec.acf_fc_layout === "leadership_message") {
       ceo = { name: sec.name || "", role: sec.role || "", message: htmlToText(sec.message || "") };
     } else if (sec.acf_fc_layout === "philosophy_section") {
-      const text = [htmlToText(sec.left_description || ""), htmlToText(sec.right_description || "")]
+      // The four value cards (Vi lyssnar / förstår / förfinar / levererar)
+      // and the history figures are visible on /om-oss; included from Dec 2026.
+      const values = (sec.values || [])
+        .map((v) => [cleanTitle(v.title || ""), htmlToText(v.description || "")].filter(Boolean).join(": "))
+        .filter(Boolean);
+      const text = [htmlToText(sec.left_description || ""), htmlToText(sec.right_description || ""), values.join("\n\n")]
         .filter(Boolean)
         .join("\n\n");
       philosophy = { heading: cleanTitle(sec.heading || ""), text };
     } else if (sec.acf_fc_layout === "history_section") {
-      history = { heading: cleanTitle(sec.heading || ""), text: htmlToText(sec.description || "") };
+      // Figures, e.g. "30+ år av språktjänster med premiumkvalitet" (the site sets the caption in capitals).
+      const stats = (sec.stats || [])
+        .map((st) => {
+          const caption = htmlToText(st.description || "");
+          return [htmlToText(st.number_title || ""), caption === caption.toUpperCase() ? caption.toLowerCase() : caption]
+            .filter(Boolean)
+            .join(" ");
+        })
+        .filter(Boolean);
+      history = {
+        heading: cleanTitle(sec.heading || ""),
+        text: [htmlToText(sec.description || ""), stats.join("\n\n")].filter(Boolean).join("\n\n"),
+      };
     }
   }
 
@@ -675,10 +731,72 @@ async function buildContent() {
     }
   }
 
+  const crawlerAccess = await fetchCrawlerAccess();
+
   return {
     // CONTENT_SOURCE is set by scripts/public-pages-source.mjs when the backend API is unreachable.
     meta: { source: process.env.CONTENT_SOURCE || "novoterm.se WordPress REST API", crawledAt: new Date().toISOString().slice(0, 10) },
-    services, industries, caseStudies, team, faq, articles, about, pages, languages, videos, testimonials, contact,
+    services, industries, caseStudies, team, faq, articles, about, pages, languages, videos, testimonials, contact, crawlerAccess,
+  };
+}
+
+/**
+ * The live robots.txt of www.novoterm.se (served by the main site, not this
+ * app), parsed so llms.txt, llms-full.txt and /agent can state crawler access
+ * with the exact values the site publishes (Dec 2026). Each user-agent group
+ * keeps the comment heading above it, its Allow/Disallow rules and its
+ * Content-Signal; the AI group is the one whose heading mentions AI.
+ */
+async function fetchCrawlerAccess() {
+  const url = `${BASE}/robots.txt`;
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`Failed to fetch ${url}: ${res.status}`);
+  return parseRobotsTxt(await res.text(), url);
+}
+
+function parseRobotsTxt(text, url) {
+  const groups = [];
+  const sitemaps = [];
+  let heading = "";
+  let current = null;
+  let lastWasAgent = false;
+  for (const raw of text.split(/\r?\n/)) {
+    const line = raw.trim();
+    if (!line) continue;
+    if (line.startsWith("#")) {
+      // A comment directly before a group names it, e.g. "# AI search … crawlers".
+      if (!lastWasAgent) heading = line.replace(/^#+\s*/, "");
+      continue;
+    }
+    const m = line.match(/^([A-Za-z-]+)\s*:\s*(.*)$/);
+    if (!m) continue;
+    const key = m[1].toLowerCase();
+    const value = m[2].trim();
+    if (key === "user-agent") {
+      if (!lastWasAgent) {
+        current = { heading, userAgents: [], allow: [], disallow: [], contentSignal: "" };
+        groups.push(current);
+        heading = "";
+      }
+      current.userAgents.push(value);
+      lastWasAgent = true;
+      continue;
+    }
+    lastWasAgent = false;
+    if (key === "sitemap") sitemaps.push(value);
+    else if (current && key === "allow") current.allow.push(value);
+    else if (current && key === "disallow") current.disallow.push(value);
+    else if (current && key === "content-signal") current.contentSignal = value;
+  }
+  const aiGroup = groups.find((g) => /\bAI\b/.test(g.heading)) || null;
+  const contentSignals = [...new Set(groups.map((g) => g.contentSignal).filter(Boolean))];
+  return {
+    url,
+    aiCrawlers: aiGroup ? aiGroup.userAgents : [],
+    aiCrawlersAllowed: aiGroup ? aiGroup.allow.includes("/") : false,
+    contentSignal: contentSignals.length === 1 ? contentSignals[0] : contentSignals.join(" | "),
+    sitemaps,
+    groups,
   };
 }
 
@@ -772,6 +890,9 @@ const KNOWN_PAGE_SLUGS = new Set([
   // "videor": the video index page's WP slug (renamed from "videos" by Nov 2026).
   "home", "om-oss", "fragor-svar", "kontakta-oss", "kundcase", "artiklar", "videos", "videor", "integritetspolicy",
   "event-registration", "newsletter-unsubscribe", ...LANDING_PAGE_SLUGS,
+  // "e-book": gated download page for the annual-report guide (Dec 2026) —
+  // a form page with little text of its own, left out like the forms above.
+  "e-book",
 ]);
 
 async function reportNewPages() {
@@ -803,6 +924,9 @@ function contentMetrics(c) {
     clientTestimonials: c.testimonials.clients.length,
     translatorTestimonials: c.testimonials.translators.length,
     homeSections: c.about.homeSections.length,
+    // Dec 2026: a refresh that loses the video pages' highlights (e.g. a
+    // fallback source without the page data) is refused, not published.
+    videoHighlights: sum(c.videos, "highlights"),
   };
 }
 
@@ -842,6 +966,11 @@ function validateContent(content, previous, allowShrink) {
     if (!content.pages.some((p) => p.slug === slug)) problems.push(`landing page ${slug} missing (noindex, unpublished, or renamed?)`);
   }
   if (!content.contact?.email || !content.contact?.phone) problems.push("footer contact details missing");
+  // Dec 2026: crawler access is published from the live robots.txt.
+  const ca = content.crawlerAccess;
+  if (!ca?.aiCrawlers?.length) problems.push("robots.txt: no AI crawler group found (expected a group whose heading mentions AI)");
+  if (!ca?.contentSignal) problems.push("robots.txt: no Content-Signal found");
+  if (!ca?.sitemaps?.length) problems.push("robots.txt: no Sitemap line found");
 
   if (previous?.services && !allowShrink) {
     const before = contentMetrics({
@@ -948,4 +1077,4 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   });
 }
 
-export { htmlToText, decodeEntities, validateContent, publishSnapshot, resolveRedirectedLinks };
+export { htmlToText, decodeEntities, validateContent, publishSnapshot, resolveRedirectedLinks, splitHtmlLines, parseRobotsTxt };

@@ -3,6 +3,7 @@ import { SITE_ORIGIN } from "@/config/site-origin";
 import { SITE_CONFIG } from "@/lib/json-ld/config";
 import { siteIndex } from "@/lib/agent/site-index";
 import { STYLE } from "@/lib/agent/page-style";
+import { crawlerAccessFacts, groupStatus } from "@/lib/agent/crawler-access";
 import {
   AGENT_URL,
   LAST_MODIFIED,
@@ -12,6 +13,7 @@ import {
   agentInstructions,
   caseStudies,
   contact,
+  crawlerAccess,
   generalFaqs,
   industries,
   languageList,
@@ -47,6 +49,48 @@ const ORG_ID = `${SITE_ORIGIN}/#organization`;
 /** Renders CMS text with its paragraph breaks ("\n\n") as separate <p> elements. */
 function Paragraphs({ text }: { text: string }) {
   return <>{text.split(/\n{2,}/).map((para, i) => <p key={i}>{para}</p>)}</>;
+}
+
+/** "Crawler access (robots.txt)": the live robots.txt values (see lib/agent/crawler-access.ts). */
+function CrawlerAccessSection() {
+  const { signals, otherGroups, disallow } = crawlerAccessFacts(crawlerAccess);
+  return (
+    <section id="crawler-access">
+      <h2>Crawler access (robots.txt)</h2>
+      <p>
+        From <a href={crawlerAccess.url}>robots.txt</a> (read <time dateTime={LAST_MODIFIED}>{LAST_MODIFIED}</time>):
+      </p>
+      <dl>
+        <dt>{crawlerAccess.aiCrawlersAllowed ? "AI crawlers allowed (Allow: /)" : "AI crawlers named"}</dt>
+        <dd>{crawlerAccess.aiCrawlers.join(", ")}</dd>
+        {otherGroups.map((g) => (
+          <div key={g.heading + g.userAgents.join()}>
+            <dt>{g.heading || "Other crawlers"}</dt>
+            <dd>
+              {groupStatus(g)} — {g.userAgents.includes("*") ? "every other crawler (User-agent: *)" : g.userAgents.join(", ")}
+            </dd>
+          </div>
+        ))}
+        <dt>Content signals</dt>
+        <dd>
+          <code>{`Content-Signal: ${crawlerAccess.contentSignal}`}</code>
+          {` — ${signals.map((x) => `${x.label} ${x.allowed ? "allowed" : "not allowed"}`).join("; ")}`}
+        </dd>
+        {disallow.length > 0 && (
+          <>
+            <dt>Not crawled</dt>
+            <dd>{disallow.join(", ")}</dd>
+          </>
+        )}
+        {crawlerAccess.sitemaps.map((u) => (
+          <div key={u}>
+            <dt>Sitemap</dt>
+            <dd><a href={u}>{u}</a></dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  );
 }
 
 function SectionBlock({ section }: { section: ContentSection }) {
@@ -194,13 +238,15 @@ export default function AgentPage() {
         <h2>Site Navigation Index</h2>
         <ul>
           {[
-            "llm-discovery", "agent-instructions", "overview", "about", "services",
+            "crawler-access", "llm-discovery", "agent-instructions", "overview", "about", "services",
             "industries", "pages", "cases", "videos", "testimonials", "team", "faq", "site-index",
           ].map((id) => (
             <li key={id}><a href={`#${id}`}>{id.replace(/-/g, " ")}</a></li>
           ))}
         </ul>
       </nav>
+
+      <CrawlerAccessSection />
 
       <section id="llm-discovery">
         <h2>LLM Discovery Files</h2>
@@ -242,6 +288,7 @@ export default function AgentPage() {
 
       <section id="about">
         <h2>About Novoterm</h2>
+        <div lang="sv">
         {about.homeSections.map((sec) => <SectionBlock key={sec.heading || sec.text} section={sec} />)}
         {about.faqPageSections.map((sec) => <SectionBlock key={sec.heading || sec.text} section={sec} />)}
         {about.ceo && (
@@ -253,21 +300,22 @@ export default function AgentPage() {
         {about.philosophy && (
           <article>
             <h3>{about.philosophy.heading}</h3>
-            <p>{about.philosophy.text}</p>
+            <Paragraphs text={about.philosophy.text} />
           </article>
         )}
         {about.history && (
           <article>
             <h3>{about.history.heading}</h3>
-            <p>{about.history.text}</p>
+            <Paragraphs text={about.history.text} />
           </article>
         )}
+        </div>
       </section>
 
       <section id="services">
         <h2>Services</h2>
         {services.map((s) => (
-          <article key={s.slug}>
+          <article key={s.slug} lang="sv">
             <h3><a href={s.url}>{s.title}</a></h3>
             {s.heading && <p><strong>{s.heading}</strong></p>}
             {s.heroText && <p>{s.heroText}</p>}
@@ -278,7 +326,7 @@ export default function AgentPage() {
             {s.extraSections.map((sec) => <SectionBlock key={sec.heading || sec.text} section={sec} />)}
             {s.process.length > 0 && (
               <p style={{ color: "var(--text-dim)" }}>
-                Process: {s.process.map((p) => p.tag).join(" → ")} (full text: <a href="/llms-full.txt">llms-full.txt</a>)
+                <span lang="en">Process:</span> {s.process.map((p) => p.tag).join(" → ")} <span lang="en">(full text: <a href="/llms-full.txt">llms-full.txt</a>)</span>
               </p>
             )}
           </article>
@@ -288,7 +336,7 @@ export default function AgentPage() {
       <section id="industries">
         <h2>Industries ({industries.length})</h2>
         {industries.map((i) => (
-          <article key={i.slug}>
+          <article key={i.slug} lang="sv">
             <h3><a href={i.url}>{i.title}</a></h3>
             {i.heroText && i.heroText !== i.description && <p>{i.heroText}</p>}
             {i.description && <p>{i.description}</p>}
@@ -298,7 +346,7 @@ export default function AgentPage() {
             )}
             {i.extraSections.map((sec) => <SectionBlock key={sec.heading || sec.text} section={sec} />)}
             {i.documentExamples.length > 0 && (
-              <p style={{ color: "var(--text-dim)" }}>Example documents: {i.documentExamples.join(", ")}</p>
+              <p style={{ color: "var(--text-dim)" }}><span lang="en">Example documents:</span> {i.documentExamples.join(", ")}</p>
             )}
             {i.faqs.map((f) => (
               <details key={f.question}>
@@ -313,12 +361,12 @@ export default function AgentPage() {
       <section id="pages">
         <h2>Landing Pages</h2>
         {pages.map((p) => (
-          <article key={p.slug}>
+          <article key={p.slug} lang="sv">
             <h3><a href={p.url}>{p.title}</a></h3>
             {p.description && <p>{p.description}</p>}
             {p.sections.map((sec) => <SectionBlock key={sec.heading || sec.text} section={sec} />)}
             {p.documentExamples.length > 0 && (
-              <p style={{ color: "var(--text-dim)" }}>Example documents: {p.documentExamples.join(", ")}</p>
+              <p style={{ color: "var(--text-dim)" }}><span lang="en">Example documents:</span> {p.documentExamples.join(", ")}</p>
             )}
             {p.faqs.map((f) => (
               <details key={f.question}>
@@ -333,17 +381,17 @@ export default function AgentPage() {
       <section id="cases">
         <h2>Client Cases</h2>
         {caseStudies.map((c) => (
-          <article key={c.slug}>
+          <article key={c.slug} lang="sv">
             <h3><a href={c.url}>{c.title}</a></h3>
             <dl>
-              <dt>Client</dt><dd>{c.client}</dd>
-              <dt>Industry</dt><dd>{c.industry}</dd>
-              <dt>Service</dt><dd>{c.servicesUsed}</dd>
+              <dt lang="en">Client</dt><dd>{c.client}</dd>
+              <dt lang="en">Industry</dt><dd>{c.industry}</dd>
+              <dt lang="en">Service</dt><dd>{c.servicesUsed}</dd>
             </dl>
             <p>{c.narrative}</p>
             {c.aboutClient && (
               <p style={{ color: "var(--text-dim)" }}>
-                <strong>About {c.client}:</strong> {c.aboutClient}
+                <strong><span lang="en">About</span> {c.client}:</strong> {c.aboutClient}
               </p>
             )}
             {c.extraSections.map((sec) => <SectionBlock key={sec.heading || sec.text} section={sec} />)}
@@ -360,11 +408,24 @@ export default function AgentPage() {
       <section id="videos">
         <h2>Videos ({videos.length})</h2>
         {videos.map((v) => (
-          <article key={v.slug}>
+          <article key={v.slug} lang="sv">
             <h3><a href={v.url}>{v.title}</a></h3>
             {v.description && <p>{v.description}</p>}
+            {v.highlights.length > 0 && (
+              <ul>
+                {v.highlights.map((h) => (
+                  <li key={h}>{h}</li>
+                ))}
+              </ul>
+            )}
+            {v.callToAction && (
+              <p>
+                <strong>{v.callToAction.title}</strong>
+                {v.callToAction.text && <> {v.callToAction.text}</>}
+              </p>
+            )}
             {v.relatedPage && (
-              <p style={{ color: "var(--text-dim)" }}>Related page: <a href={v.relatedPage}>{v.relatedPage}</a></p>
+              <p style={{ color: "var(--text-dim)" }}><span lang="en">Related page:</span> <a href={v.relatedPage}>{v.relatedPage}</a></p>
             )}
           </article>
         ))}
@@ -374,14 +435,14 @@ export default function AgentPage() {
         <h2>Testimonials</h2>
         <h3>From clients ({testimonials.clients.length})</h3>
         {testimonials.clients.map((q) => (
-          <blockquote key={q.name + q.quote.slice(0, 20)}>
+          <blockquote key={q.name + q.quote.slice(0, 20)} lang="sv">
             <Paragraphs text={q.quote} />
             <footer>— {[q.name, q.role].filter(Boolean).join(", ")}</footer>
           </blockquote>
         ))}
         <h3>From freelance translators ({testimonials.translators.length})</h3>
         {testimonials.translators.map((q) => (
-          <blockquote key={q.name + q.quote.slice(0, 20)}>
+          <blockquote key={q.name + q.quote.slice(0, 20)} lang="sv">
             <Paragraphs text={q.quote} />
             <footer>— {[q.name, q.role].filter(Boolean).join(", ")}</footer>
           </blockquote>
@@ -394,7 +455,7 @@ export default function AgentPage() {
           {team.map((t) => (
             <div key={t.slug}>
               <dt>{t.name}</dt>
-              <dd>{t.position} — {t.bio}</dd>
+              <dd lang="sv">{t.position} — {t.bio}</dd>
             </div>
           ))}
         </dl>
@@ -404,7 +465,7 @@ export default function AgentPage() {
       <section id="faq">
         <h2>FAQ</h2>
         {generalFaqs.map((f) => (
-          <details key={f.question}>
+          <details key={f.question} lang="sv">
             <summary>{f.question}</summary>
             <p>{f.answer}</p>
           </details>

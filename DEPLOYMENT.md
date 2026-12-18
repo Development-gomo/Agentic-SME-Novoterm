@@ -1,17 +1,17 @@
-# Deployment — Novoterm Agentic Web (v1.4.0, November 2026)
+# Deployment — Novoterm Agentic Web (v1.6.0, December 2026)
 
-This package is a standalone Next.js app (Next.js 16, Node.js ≥ 20.9) deployed on Vercel. Visitors and agents reach it through rewrites on the main site, www.novoterm.se, which is a separate headless-WordPress + Next.js app. Nothing here changes the main site's own pages.
+This package is a standalone Next.js app (Next.js 16, Node.js ≥ 20.9) deployed on Vercel. The package is at the **repository root** (moved there from `Versions/agentic-web-2026-12` on 2026-12-18), so the Vercel project's **Root Directory** is the repository root — leave the setting empty. Each earlier release is kept as a git tag (`v2026.09`, `v2026.10`, `v2026.11`) for rollback. Visitors and agents reach it through rewrites on the main site, www.novoterm.se, which is a separate headless-WordPress + Next.js app. Nothing here changes the main site's own pages.
 
 ## 1. Build and run
 
 ```
 npm ci
-npm test                 # 47 offline checks, no network calls to Novoterm, never sends a contact inquiry
+npm test                 # 52 offline checks (verify-mcp.mjs: 85 checks), no network calls to Novoterm, never sends a contact inquiry
 npm run build
 npm start                # local: next start -p 3131
 ```
 
-`npm audit --omit=dev` must report 0 vulnerabilities (it did on 2026-11-20).
+`npm audit --omit=dev` must report 0 vulnerabilities (it did on 2026-12-16).
 
 ## 2. Environment variables (set on this deployment, not on the main site)
 
@@ -33,7 +33,9 @@ Already in place (checked 2026-11-20 — unknown paths under these return this a
 | `/llms.txt`, `/llms-full.txt`, `/ai.txt`, `/api-catalog.json`, `/openapi.json` | |
 | `/mcp`, `/mcp/:path*` | This app rewrites `/mcp` to its internal `/mcp/mcp`. |
 
-**Added for v1.3.0/1.4.0** — in the main site repo (`novoterm_website`, `next.config.mjs`, `beforeFiles`, branch `feature/agentic-well-known-rewrites`), each to `https://novoterm-agent.vercel.app` + the same path:
+**Added for v1.6.0 — in the main site's branch `claude/agentic-10of10`, deploy with this release:** `/.well-known/mcp.json` → `https://novoterm-agent.vercel.app/.well-known/mcp.json` (mapped on its own like the three below), and `Vary: Accept-Encoding` on every forwarded path. Deploy this app first, then the main site, then purge the main site's CDN cache.
+
+**Added for v1.3.0/1.4.0 — live (all three checked on www.novoterm.se on 2026-12-16: HTTP 200 with the right content types)** — in the main site repo (`novoterm_website`, `next.config.mjs`, `beforeFiles`, branch `feature/agentic-well-known-rewrites`), each to `https://novoterm-agent.vercel.app` + the same path:
 
 | Path | What it is |
 |---|---|
@@ -60,8 +62,8 @@ Also on the main site, released together with v1.4.0:
    ```
    It checks the MCP handshake, all tools and their read-only flags, real tool calls, error handling, origin policy and CORS, the 64 KB body limit, the schema document, the ARD manifest, the RFC 9727 catalog, the MCP server card and every markdown page. It never sends a contact inquiry.
 3. Check through the main domain that the three new `/.well-known/` rewrites are live (each should return JSON, not the main site's 404).
-4. Promote to **production** and run `node scripts/verify-mcp.mjs https://www.novoterm.se`.
-5. Open https://www.novoterm.se/agent and confirm the four dates (published 2026-07-28, crawled/updated/verified 2026-11-20).
+4. Promote to **production**, **purge the main site's Vercel cache** (www.novoterm.se project → Settings → Caches → Purge CDN cache) so no copy cached before this release remains, and run `node scripts/verify-mcp.mjs https://www.novoterm.se`. If the check "no response is compressed when the client asks for none" still fails after the purge, the main site's cache is ignoring this app's `Vary: Accept-Encoding`: add `Vary: Accept-Encoding` for the proxied paths in the main site's `headers()`, or stop caching them there.
+5. Open https://www.novoterm.se/agent and confirm the four dates (published 2026-07-28, crawled/updated/verified 2026-12-17).
 
 ## 5. Before enabling the contact action (D1–D3)
 
@@ -83,6 +85,8 @@ Normal (WordPress REST API reachable):
 node scripts/refresh-content.mjs
 ```
 
+On a build machine that reaches the internet through an HTTPS proxy, Node's built-in `fetch` ignores `HTTPS_PROXY` unless told otherwise: run `NODE_USE_ENV_PROXY=1 node scripts/refresh-content.mjs` (tested with Node 22.23). December 2026 used this command — the backend answered normally again.
+
 Fallback when `backend.novoterm.se` cannot be reached (November 2026: SiteGround bot challenge) — needs a Firecrawl batch-scrape of every Swedish page (rendered text plus raw HTML):
 
 ```
@@ -90,8 +94,8 @@ node scripts/build-public-snapshot.mjs --out <snapshot.json> --firecrawl <batch.
 PUBLIC_SNAPSHOT=<snapshot.json> node --import ./scripts/public-pages-source.mjs scripts/refresh-content.mjs
 ```
 
-Either way the generator validates the result and refuses to write data that lost content; then build, test and verify as above, and release as a new version folder with its CHANGELOG.
+Either way the generator validates the result and refuses to write data that lost content; then build, test and verify as above, and release from the repository root: first tag the code being replaced (`git tag -a vYYYY.MM <commit>` on the last commit of that month's release), then commit the new release with its CHANGELOG.
 
 ## 7. Rollback
 
-Redeploy the previous version (October 2026 package, v1.2.0). The new `/.well-known/` rewrites can stay: they will simply return 404 from the older deployment.
+Redeploy the previous version: the November 2026 package (v1.4.0) is tag `v2026.11` (commit `fb3a5eb`). In Vercel, open the last production deployment built from that code and choose **Redeploy**, or deploy the tag (`git checkout v2026.11`, then `vercel --prod`). It serves the same paths; only content, address and version differ.
