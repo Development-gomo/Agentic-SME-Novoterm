@@ -1,5 +1,21 @@
 # Changelog — Novoterm Agentic Web, December 2026
 
+## v1.6.1 — 2026-12-18: production check after the v1.6.0 release
+
+Checked on www.novoterm.se after v1.6.0 went live (version 1.6.0 on `/mcp/health`). 77 checks passed, then one failed: 4 of 13 public files came back compressed (gzip or Brotli) to clients that ask for no compression (`Accept-Encoding: identity`). All other v1.6.0 features are live and correct — the Crawler access section in llms.txt, llms-full.txt and /agent, the robots.txt entry in ard.json, `/.well-known/mcp.json`, llms-full.txt at 144 KB with 129 markdown links — as are the main-site changes (`og:type` website and `og:image`, robots.txt in the AI notice and meta tag, Tegnérgatan 16 in the JSON-LD, logo alt text, 10/10 FAQ answers in the HTML, the cleaned-up sitemap).
+
+| File | Cause | Fix |
+|---|---|---|
+| `/llms.txt`, `/llms-full.txt`, `/agent/v1/index.json` | Copies in the main site's cache from **before** the release (about 38 minutes old); the package itself now serves them uncompressed with `Vary: Accept-Encoding`. | Purge the main site's CDN cache (DEPLOYMENT.md, section 4). No code change. |
+| `/agent/md/*.md` (e.g. `/agent/md/pages.md`) | On Vercel, pre-built (static) outputs get Next.js's own `Vary` header (router values only) instead of the configured `Vary: Accept-Encoding` — so the main site's cache could not keep the compressed and uncompressed copies apart. The local server adds `Accept-Encoding` itself, which is why local checks passed. | `app/agent/md/[...path]/route.ts`: served by the function like `/llms.txt` (no pre-built files), still cached for an hour, with `Vary: Accept-Encoding` set in the response. |
+
+`/agent` and `/agent/mcp` are pre-built pages too; on production they currently pass the check (an uncompressed copy is cached). `verify-mcp.mjs` checks both on every run.
+
+Version 1.6.0 → **1.6.1** (`package.json`, `package-lock.json`, `server.json`, MCP server).
+
+---
+
+
 > **2026-12-18 — moved to the repository root.** The December package (v1.6.0) now lives at the repository root, replacing the November package; `Versions/` is removed. The November code is kept as tag **`v2026.11`** (commit `fb3a5eb`, v1.4.0), next to `v2026.09` and `v2026.10`. Deploy with the Vercel **Root Directory empty** (the repository root). No file contents changed in the move apart from these notes, `DEPLOYMENT.md` and a comment in `next.config.mjs`.
 
 ## v1.6.0 — 2026-12-17: fixes from the AI-platform "10/10" review

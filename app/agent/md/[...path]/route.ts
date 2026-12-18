@@ -1,4 +1,4 @@
-import { MD_BASE_PATH, MD_INDEX_PATH, markdownIndex, markdownPage, markdownPages } from "@/lib/agent/markdown-pages";
+import { MD_BASE_PATH, MD_INDEX_PATH, markdownIndex, markdownPage } from "@/lib/agent/markdown-pages";
 
 /**
  * Markdown version of every page: /agent/md/<page path>.md (see
@@ -7,20 +7,20 @@ import { MD_BASE_PATH, MD_INDEX_PATH, markdownIndex, markdownPage, markdownPages
  * header, so search engines treat the markdown as an alternate, not a duplicate.
  */
 
-export const dynamic = "force-static";
-export const dynamicParams = false;
-
-export function generateStaticParams() {
-  return [MD_INDEX_PATH, ...markdownPages().map((p) => p.mdPath)].map((mdPath) => ({
-    path: mdPath.slice(MD_BASE_PATH.length + 1).split("/"),
-  }));
-}
+// Served by the function (like /llms.txt), not as pre-built static files:
+// on Vercel, pre-built outputs get Next.js's own Vary header (router values
+// only) in place of "Vary: Accept-Encoding", and the main site's cache in front
+// of the rewrites then served Brotli copies of /agent/md/pages.md to clients
+// that ask for no compression (seen 2026-12-18). Responses are still cached
+// for an hour (Cache-Control below); building a page is a lookup in memory.
+export const dynamic = "force-dynamic";
 
 const headers = (extra: Record<string, string> = {}) => ({
   "Content-Type": "text/markdown; charset=utf-8",
   "Content-Language": "sv",
   "Cache-Control": "public, max-age=3600, s-maxage=3600",
   "Access-Control-Allow-Origin": "*",
+  Vary: "Accept-Encoding",
   ...extra,
 });
 
